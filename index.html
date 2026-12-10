@@ -77,6 +77,15 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .stopbtn .go svg{width:16px;height:16px}
 .stopbtn.seen b::after{content:" ✓";color:var(--ext)}
 .stopbtn.playing{box-shadow:0 0 0 2px var(--gold)}
+.stopbtn.ph{grid-template-columns:64px minmax(0,1fr) auto;padding-left:10px}
+.stopbtn.ph .th{grid-row:1/span 2;grid-column:1;width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--surf2)}
+.stopbtn.ph span{grid-column:2}
+.stopbtn.ph .go{grid-column:3}
+.photo{margin:0 0 16px}
+.photo img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:18px;background:var(--surf2)}
+.photo figcaption{display:flex;justify-content:space-between;gap:10px;margin-top:6px;font-size:12px;color:var(--muted)}
+.photo figcaption b{color:var(--ink);font-weight:600;font-size:14px}
+.photo figcaption a{color:var(--muted);white-space:nowrap}
 .split{margin:6px 0 14px;padding:14px;border-radius:16px;background:var(--surf2)}
 .split b{display:block;margin-bottom:6px}
 .split p{font-size:15px}
@@ -169,6 +178,7 @@ nav button[aria-current=page]{color:var(--gold);font-weight:600}
   <span class="tag" id="sTag"></span>
   <h1 id="sTitle"></h1>
   <p class="where" id="sWhere"></p>
+  <figure class="photo" id="sPhoto" hidden><img id="sPhotoImg" alt=""><figcaption><b id="sPhotoCap"></b><a id="sPhotoCredit" target="_blank" rel="noopener"></a></figcaption></figure>
   <div class="player" id="player">
     <p class="cap idle" id="cap">Tap play to listen. Captions appear here.</p>
     <div class="bar"><i id="bar"></i></div>
@@ -528,7 +538,7 @@ function paint(){
 function stopButton(s){
   return `<li><span class="num dot${s.tour === 'ext' ? ' ext' : ''}">${s.n}</span>
     ${s.how ? `<div class="leg">${esc(s.how.text[0])}${s.routeNote ? `<br><b style="color:var(--gold)">${esc(s.routeNote)}</b>` : ''}</div>` : ''}
-    <button class="stopbtn${seen.has(s.n) ? ' seen' : ''}" type="button" data-n="${s.n}"><b>${esc(s.title)}</b><span>${esc(s.artist)} · ${esc(s.place)}</span><i class="go" aria-hidden="true">${ICON.chev}</i></button></li>`;
+    <button class="stopbtn${seen.has(s.n) ? ' seen' : ''}${s.photo ? ' ph' : ''}" type="button" data-n="${s.n}">${s.photo ? `<img class="th" src="${s.photo.thumb}" alt="" loading="lazy" width="64" height="64">` : ''}<b>${esc(s.title)}</b><span>${esc(s.artist)} · ${esc(s.place)}</span><i class="go" aria-hidden="true">${ICON.chev}</i></button></li>`;
 }
 function drawRoute(){
   const main = ART.filter(s => s.tour === 'main'), ext = ART.filter(s => s.tour === 'ext');
@@ -552,6 +562,15 @@ function drawStop(n){
   $('#sTag').textContent = s.kind === 'intro' ? 'Welcome' : `${pad2(s.n)} · ${s.tour === 'ext' ? 'Extended tour' : 'Main tour'}`;
   $('#sTitle').textContent = s.title;
   $('#sWhere').textContent = s.kind === 'intro' ? 'Start here before the walk.' : `${s.artist} · ${s.place}`;
+  const ph = s.photo;
+  $('#sPhoto').hidden = !ph;
+  if (ph) {
+    $('#sPhotoImg').src = ph.src;
+    $('#sPhotoImg').alt = ph.alt;
+    $('#sPhotoCap').textContent = ph.caption;
+    $('#sPhotoCredit').textContent = `Photo: ${ph.by} · ${ph.license}`;
+    $('#sPhotoCredit').href = ph.page;
+  }
   const lines = script(s);
   let html = '';
   if (s.kind === 'intro') {
