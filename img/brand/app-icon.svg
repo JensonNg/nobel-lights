@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="glow"><stop offset="0" stop-color="#F2C94C" stop-opacity=".34"/><stop offset=".55" stop-color="#F2994A" stop-opacity=".10"/><stop offset="1" stop-color="#F2994A" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gold" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE9A8"/><stop offset=".35" stop-color="#F2C94C"/><stop offset="1" stop-color="#F2994A"/></radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="#0a0a0a"/>
+  <g transform="translate(256 256) scale(1.0) translate(-264 -246)">
+    <circle cx="340" cy="176" r="190" fill="url(#glow)"/>
+    <path d="M118 402 C 178 402, 176 330, 236 318" fill="none" stroke="#00A19A" stroke-width="30" stroke-linecap="round"/>
+    <path d="M236 318 C 280 309, 292 276, 298 252" fill="none" stroke="#F4826E" stroke-width="30" stroke-linecap="round"/>
+    <circle cx="118" cy="402" r="22" fill="#0a0a0a" stroke="#00A19A" stroke-width="12"/>
+    <circle cx="236" cy="318" r="19" fill="#0a0a0a" stroke="#F2C94C" stroke-width="10"/>
+    <path d="M340,90 Q349,167 426,176 Q349,185 340,262 Q331,185 254,176 Q331,167 340,90Z" fill="url(#gold)"/>
+    <circle cx="340" cy="176" r="11" fill="#FFF6DA"/>
+  </g>
+</svg>
