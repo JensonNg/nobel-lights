@@ -34,7 +34,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg2);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;display:flex;justify-content:center;overflow-x:clip;-webkit-text-size-adjust:100%}
-.app{width:100%;max-width:560px;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;background:var(--bg);box-shadow:0 0 0 1px var(--line)}
+.app{width:100%;max-width:560px;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;background:var(--bg);box-shadow:0 0 0 1px var(--line)}
 header{padding:calc(12px + env(safe-area-inset-top,0px)) 18px 10px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--hair)}
 .brand{font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
 .brand b{color:var(--ink)}
@@ -156,6 +156,37 @@ nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px so
 nav button{min-height:60px;border:0;background:none;display:grid;justify-items:center;align-content:center;gap:3px;font:500 12px Inter,system-ui,sans-serif;color:var(--muted);cursor:pointer}
 nav svg{width:22px;height:22px}
 nav button[aria-current=page]{color:var(--gold);font-weight:600}
+/* walk: live map to the next stop */
+.walk{margin:4px 0 16px;padding:12px 14px 14px;border-radius:var(--r);background:var(--surf);box-shadow:0 0 0 1px var(--line)}
+.walk>summary{cursor:pointer;font-weight:600;color:var(--amber);min-height:28px;list-style-position:inside}
+.wmap{position:relative;height:240px;border-radius:14px;overflow:hidden;background:#ece6dc;margin:10px 0 12px}
+.wmap img{position:absolute;left:0;top:0;width:1100px;height:860px;max-width:none;transform-origin:0 0}
+.wmap i{position:absolute;display:block;transform:translate(-50%,-50%);pointer-events:none}
+.wmap .tg{width:30px;height:30px;border-radius:50%;border:3px solid var(--main);background:rgb(255 255 255/.35)}
+.wmap .tg.ext{border-color:var(--ext)}
+.wmap .tg::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid currentColor;color:var(--main);animation:ping 1.8s ease-out infinite}
+.wmap .tg.ext::after{color:var(--ext)}
+@keyframes ping{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+.wmap .acc{border-radius:50%;background:rgb(242 201 76/.18);border:1px solid rgb(242 201 76/.55)}
+.wmap .me{width:16px;height:16px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px #111}
+.wmap [hidden]{display:none}
+.wst b{display:block;font-size:18px;line-height:1.3}
+.wst span{display:block;color:var(--muted);margin-top:2px}
+.wst .row{margin-top:10px}
+.wst.here{padding:12px 14px;border-radius:16px;background:rgb(242 201 76/.1);box-shadow:inset 0 0 0 1.5px rgb(242 201 76/.55)}
+.wst.here b{font-family:var(--display);color:var(--gold);font-size:22px}
+.wst.here span{color:var(--ink)}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.linkbtn{background:none;border:0;padding:0;margin-top:8px;color:var(--amber);font:600 15px Inter,system-ui,sans-serif;cursor:pointer;min-height:36px}
+.howtx p{margin:0 0 8px;font-size:15px}
+.howtx details{margin-top:8px}.howtx summary{cursor:pointer;color:var(--amber);font-size:14px;font-weight:600;min-height:32px}
+.nextc{margin-top:12px;padding:14px;border-radius:16px;background:var(--surf);box-shadow:0 0 0 1px var(--line)}
+.nextc b{display:block;font-size:17px}.nextc span{display:block;color:var(--muted);font-size:15px}
+.nextc .row{margin-top:10px}
+.near{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 12px;background:var(--surf);border-top:1px solid rgb(242 201 76/.55)}
+.near[hidden]{display:none}
+.near b{font-size:15px;line-height:1.3}
+.near .round{width:36px;height:36px;font-size:20px}
 /* zoomed map */
 .zoom{position:fixed;inset:0;z-index:10;background:rgb(10 10 10/.96);overflow:auto;display:none;padding:calc(56px + env(safe-area-inset-top,0px)) 0 24px}
 .zoom.on{display:block}
@@ -177,7 +208,7 @@ nav button[aria-current=page]{color:var(--gold);font-weight:600}
     <p>Stockholm by night, from Strandvägen to the City Hall projection. Tap a stop to hear about its artwork, or type the number you see on the map.</p>
   </div>
   <div class="row" style="margin:12px 0 4px"><button class="btn gold" type="button" id="introBtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Play the welcome</button></div>
-  <div class="facts"><div><b>8</b><span>main tour stops</span></div><div><b>+6</b><span>if you keep walking</span></div><div><b>16–22</b><span>lights on</span></div></div>
+  <div class="facts"><div><b>8</b><span>main tour stops</span></div><div><b>+6</b><span>if you keep walking</span></div><div><b>16–22</b><span>lights on, daily</span></div></div>
   <button class="map" type="button" data-zoom="img/map-overview.jpg" aria-label="Open the route map full screen"><img src="img/map-overview.jpg" alt="Route map: the main tour in teal from Strandvägen past stops 9 to 14 to City Hall, the extended tour in salmon through stops 3 to 8, and the way to the office" width="1100" height="860"></button>
   <div class="legend"><span><i style="background:var(--main)"></i>Main tour</span><span><i style="background:var(--ext)"></i>Extended tour</span><span>Tap the map to zoom</span></div>
   <h2>The route</h2>
@@ -189,6 +220,7 @@ nav button[aria-current=page]{color:var(--gold);font-weight:600}
   <span class="tag" id="sTag"></span>
   <h1 id="sTitle"></h1>
   <p class="where" id="sWhere"></p>
+  <div id="sWalk"></div>
   <figure class="photo" id="sPhoto" hidden><img id="sPhotoImg" alt=""><figcaption><span class="lf">Look for</span><b id="sPhotoCap"></b><a id="sPhotoCredit" target="_blank" rel="noopener"></a></figcaption></figure>
   <div class="player" id="player">
     <p class="cap idle" id="cap">Tap play to listen. Captions appear here.</p>
@@ -199,13 +231,14 @@ nav button[aria-current=page]{color:var(--gold);font-weight:600}
       <button class="round" type="button" id="nextLine" aria-label="Forward one sentence"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
     </div>
   </div>
+  <div id="sNext" aria-live="polite"></div>
   <div id="sBody"></div>
   <div class="pn" id="sPN"></div>
 </section>
 
 <section data-view="keypad" aria-labelledby="t-key">
   <h1 id="t-key">Stop number</h1>
-  <p class="lead">Type the number from the map or the sign, then press play.</p>
+  <p class="lead">Type the number from the map, then press play.</p>
   <div class="screen" id="screen" aria-live="polite">–</div>
   <p class="hint" id="hint"></p>
   <div class="pad" id="pad">
@@ -245,8 +278,9 @@ nav button[aria-current=page]{color:var(--gold);font-weight:600}
   <h3>Using the audio guide</h3>
   <ul>
     <li>Turn your volume up, or use headphones in busy spots. Captions show every sentence as it is read.</li>
-    <li>Tap any sentence in the text to jump there.</li>
-    <li>Narration uses your phone’s built-in voice, so it works without mobile data once the guide has loaded.</li>
+    <li>Open the transcript under the player and tap a sentence to jump there.</li>
+    <li>Every stop has a recorded voice-over. Open the guide once on Wi-Fi before you leave, and it works without mobile data.</li>
+    <li>Tap “Show my location” on any stop to see yourself on the map. Your location stays on your phone.</li>
     <li>Add it to your home screen before you leave: in Safari tap Share, then Add to Home Screen.</li>
   </ul>
   <h3>Official festival links</h3>
@@ -264,6 +298,7 @@ nav button[aria-current=page]{color:var(--gold);font-weight:600}
   <span><span class="t" id="mTitle"></span><span class="c" id="mCap"></span></span>
   <button class="play" type="button" id="mPlay" aria-label="Pause"></button>
 </div>
+<div class="near" id="near" hidden aria-live="polite"><span class="num" id="nNum"></span><b id="nText"></b><button class="btn gold sm" type="button" id="nGo">Listen</button><button class="round x" type="button" id="nX" aria-label="Dismiss">×</button></div>
 <nav aria-label="Sections">
   <button type="button" data-go="route"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/></svg>Route</button>
   <button type="button" data-go="keypad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h.01M12 8h.01M16 8h.01M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>Stop number</button>
@@ -304,7 +339,7 @@ const STOPS = [
    'Follow the waterfront towards Nybroplan.',
    "Let's begin."]},
 
- {n:9,web:'asklipion',tour:'main',title:'Asklipion',artist:'Emilien Guesnard',place:'Grand Hôtel',maps:'Grand Hôtel, Stockholm',
+ {n:9,web:'asklipion',at:[59.329351,18.075146],tour:'main',title:'Asklipion',artist:'Emilien Guesnard',place:'Grand Hôtel',maps:'Grand Hôtel, Stockholm',
   audio:'audio/09.mp3',
   times:[0, 1.35, 5.34, 9.39, 14.35, 21.44, 23.9, 27.5, 35.0, 38.36, 45.54, 51.39, 54.19, 56.28, 59.29, 62.99, 69.72, 70.95],
   say:["Stop nine.",
@@ -331,7 +366,7 @@ const STOPS = [
   look:'Look for sweet wormwood among the domes.',
   how:{from:'Strandvägen',map:'img/route-start.jpg',text:['Follow the yellow route along the waterfront towards Nybroplan, then around Nybroviken along Nybrokajen. Turn towards Nationalmuseum, passing around the Grand Hôtel block. At Södra Blasieholmshamnen, turn right and continue to Asklipion (9).','Avoid the shorter route via Stallgatan: it is narrow and trafficked. The waterfront route is more scenic and better suited to our groups.']}},
 
- {n:10,web:'submergence',tour:'main',title:'Submergence',artist:'Squidsoup',place:'Skeppsbron',maps:'Skeppsbron, Stockholm',
+ {n:10,web:'submergence',at:[59.328110,18.073321],tour:'main',title:'Submergence',artist:'Squidsoup',place:'Skeppsbron',maps:'Skeppsbron, Stockholm',
   audio:'audio/10.mp3',
   times:[0, 1.31, 4.7, 7.17, 11.9, 14.8, 18.14, 24.13, 27.13, 30.55, 35.62, 42.57, 44.64, 47.58, 50.29, 59.22, 65.54, 68.08],
   say:["Stop ten.",
@@ -358,7 +393,7 @@ const STOPS = [
   look:'Walk slowly through the changing colours.',
   how:{from:'Asklipion (9)',map:'img/route-9-13.jpg',text:['From Grand Hôtel (9), cross Strömbron to Submergence (10).']}},
 
- {n:11,web:'ocean-us',tour:'main',title:'Ocean Us',artist:'Husbygårdsskolan, classes 5A and 5C',place:'Strömparterren',maps:'Strömparterren, Stockholm',
+ {n:11,web:'ocean-us',at:[59.328410,18.070841],tour:'main',title:'Ocean Us',artist:'Husbygårdsskolan, classes 5A and 5C',place:'Strömparterren',maps:'Strömparterren, Stockholm',
   audio:'audio/11.mp3',
   times:[0, 1.57, 3.49, 6.77, 14.94, 18.48, 25.35, 29.55, 35.75, 39.54, 51.92, 56.44, 59.79, 63.87],
   say:["Stop eleven.",
@@ -382,7 +417,7 @@ const STOPS = [
   tip:'Warm drinks: the Kerstin & Britt kiosk at Strömparterren is open during the festival.',
   how:{from:'Submergence (10)',map:'img/route-9-13.jpg',text:['Follow Slottskajen to Norrbro and visit Ocean Us (11) on Strömparterren.']}},
 
- {n:12,web:'displaced',tour:'main',title:'Displaced',artist:'Alexander Reichstein',place:'Norrbro',maps:'Norrbro, Stockholm',
+ {n:12,web:'displaced',at:[59.327992,18.069405],tour:'main',title:'Displaced',artist:'Alexander Reichstein',place:'Norrbro',maps:'Norrbro, Stockholm',
   audio:'audio/12.mp3',
   times:[0, 1.62, 6.11, 11.99, 14.22, 18.95, 24.27, 27.65, 33.15, 35.59, 41.25, 48.32, 53.46, 56.03, 60.04, 66.8, 70.82, 73.41, 75.9],
   say:["Stop twelve.",
@@ -411,7 +446,7 @@ const STOPS = [
   tip:'The figures come with a sound piece of first-hand accounts in six languages, including English and Swedish.',
   how:{from:'Ocean Us (11)',map:'img/route-9-13.jpg',text:['Cross to Displaced (12).']}},
 
- {n:13,web:'cast-away',tour:'main',title:'Cast Away',artist:'Anni Laukka',place:'Mynttorget',maps:'Mynttorget, Stockholm',
+ {n:13,web:'cast-away',at:[59.326819,18.068651],tour:'main',title:'Cast Away',artist:'Anni Laukka',place:'Mynttorget',maps:'Mynttorget, Stockholm',
   audio:'audio/13.mp3',
   times:[0, 1.62, 5.33, 8.5, 17.4, 20.75, 23.59, 27.99, 32.47, 48.51, 53.28, 55.42, 60.21, 66.06],
   say:["Stop thirteen.",
@@ -434,7 +469,7 @@ const STOPS = [
   look:'Compare the objects with the images formed by their shadows.',
   how:{from:'Displaced (12)',map:'img/route-9-13.jpg',text:['Follow the waterfront beside Parliament and cross Stallbron to Cast Away (13).']}},
 
- {n:14,web:'sol-machina',tour:'main',title:'SOL MACHINA',artist:'H3',place:'Nobel Prize Museum courtyard, Källargränd 4',
+ {n:14,web:'sol-machina',at:[59.325555,18.070506],tour:'main',title:'SOL MACHINA',artist:'H3',place:'Nobel Prize Museum courtyard, Källargränd 4',
   audio:'audio/14.mp3',
   times:[0, 1.33, 5.8, 11.28, 14.72, 20.07, 26.76, 29.78, 34.24, 41.0, 45.86, 54.78, 58.03, 67.58, 69.2, 74.69, 78.49],
   say:["Stop fourteen.",
@@ -463,7 +498,7 @@ const STOPS = [
   tip:'Gamla Stan has cobblestones: watch your step in the dark.',
   how:{from:'Cast Away (13), through the palace',map:'img/route-palace.jpg',text:['Preferred route: from Cast Away (13), cross Mynttorget and take the stairs behind Högvaktsflygeln, following the yellow line into Yttre borggården. Cross the courtyard, pass Storkyrkan and continue to SOL MACHINA (14).','If closed: take Högvaktsterrassen via Storkyrkobrinken and Trångsund to Källargränd. The stairs were open during Sunday’s scouting walk; Friday access is not guaranteed.']}},
 
- {n:1,web:'together-forward',tour:'main',title:'Together Forward',artist:'Les Ateliers BK',place:'City Hall / Klara Mälarstrand',maps:'Klara Mälarstrand, Stockholm',
+ {n:1,web:'together-forward',at:[59.327894,18.058220],tour:'main',title:'Together Forward',artist:'Les Ateliers BK',place:'City Hall / Klara Mälarstrand',maps:'Klara Mälarstrand, Stockholm',
   audio:'audio/01.mp3',
   times:[0, 0.93, 5.9, 9.23, 14.53, 17.36, 21.2, 28.83, 30.51, 32.91, 37.76, 41.81, 44.63, 49.97, 53.17, 57.04, 60.46, 63.7],
   say:["Stop one.",
@@ -492,7 +527,7 @@ const STOPS = [
   tip:'Warm drinks: Tegelbackens kiosk at Tegelbacken is open during the festival.',
   how:{from:'SOL MACHINA (14), across the water',map:'img/route-cityhall.jpg',text:['From 14, walk through Stortorget and the small streets of Gamla Stan towards Riddarholmsbron. Turn right on Riddarholmen towards Norra Riddarholmshamnen and take Gångbron on the western side of the railway bridge.','Enjoy the open water views, then continue west to 1 and 2.']}},
 
- {n:2,web:'nobel-today-and-tomorrow',tour:'main',title:'Nobel Today and Tomorrow',artist:'Johan Lindell / Laserimage',place:'Stockholm city',
+ {n:2,web:'nobel-today-and-tomorrow',at:[59.327886,18.058322],tour:'main',title:'Nobel Today and Tomorrow',artist:'Johan Lindell / Laserimage',place:'Stockholm city',
   audio:'audio/02.mp3',
   times:[0, 1.53, 6.71, 8.19, 16.17, 21.18, 25.08, 28.72, 32.24, 39.14, 45.09, 48.65, 51.03, 53.19, 56.28, 65.05, 70.32],
   say:["Stop two.",
@@ -519,7 +554,7 @@ const STOPS = [
   look:'Look up and follow the beams across the city.',
   how:{from:'Together Forward (1)',text:['Stop 2 is right next to stop 1 on the map. Look up from City Hall.']}},
 
- {n:3,web:'making-experiences-architecture-and-light',tour:'ext',title:'Making Experiences – Architecture and Light',artist:'KTH School of Architecture',place:'Klara Mälarstrand',maps:'Klara Mälarstrand, Stockholm',
+ {n:3,web:'making-experiences-architecture-and-light',at:[59.328119,18.061342],tour:'ext',title:'Making Experiences – Architecture and Light',artist:'KTH School of Architecture',place:'Klara Mälarstrand',maps:'Klara Mälarstrand, Stockholm',
   audio:'audio/03.mp3',
   times:[0, 1.13, 3.15, 9.02, 12.51, 16.16, 22.39, 28.73, 34.62, 38.9, 43.51, 51.79, 54.95, 63.1, 64.44, 65.75, 67.54, 71.68],
   say:["Stop three.",
@@ -546,7 +581,7 @@ const STOPS = [
   look:'Explore how the six structures differ.',
   how:{from:'City Hall',text:['From City Hall, continue east along the salmon extended route to Klara Mälarstrand.']}},
 
- {n:4,web:'the-sea-is-history',tour:'ext',title:'The Sea Is History',artist:'Teddy Goitom',place:'Rödbodtorget',maps:'Rödbodtorget, Stockholm',
+ {n:4,web:'the-sea-is-history',at:[59.328764,18.063551],tour:'ext',title:'The Sea Is History',artist:'Teddy Goitom',place:'Rödbodtorget',maps:'Rödbodtorget, Stockholm',
   audio:'audio/04.mp3',
   times:[0, 1.42, 6.27, 11.39, 13.72, 16.19, 23.82, 27.79, 29.33, 30.23, 32.36, 36.53, 39.14, 40.89, 44.34, 47.26, 50.07],
   say:["Stop four.",
@@ -572,7 +607,7 @@ const STOPS = [
   look:'View the installation from different sides.',
   how:{from:'Making Experiences (3)',text:['Follow the salmon route east to Rödbodtorget.']}},
 
- {n:5,web:'built-in-layers',tour:'ext',title:'Built in Layers',artist:'Beckmans College of Design',place:'Konstakademien',maps:'Konstakademien, Stockholm',
+ {n:5,web:'built-in-layers',at:[59.328711,18.064574],tour:'ext',title:'Built in Layers',artist:'Beckmans College of Design',place:'Konstakademien',maps:'Konstakademien, Stockholm',
   audio:'audio/05.mp3',
   times:[0, 1.46, 12.16, 15.55, 19.18, 23.81, 26.58, 28.06, 31.38, 40.68, 44.58, 52.39, 58.84, 64.26],
   say:["Stop five.",
@@ -595,7 +630,7 @@ const STOPS = [
   look:'Watch how the layers change and interact.',
   how:{from:'The Sea Is History (4)',text:['Follow the salmon route to Konstakademien.']}},
 
- {n:6,web:'matter-and-memory',tour:'ext',title:'Matter and Memory',artist:'The Royal College of Music',place:'Strömgatan',maps:'Strömgatan, Stockholm',
+ {n:6,web:'matter-and-memory',at:[59.328239,18.066113],tour:'ext',title:'Matter and Memory',artist:'The Royal College of Music',place:'Strömgatan',maps:'Strömgatan, Stockholm',
   audio:'audio/06.mp3',
   times:[0, 1.35, 7.23, 9.78, 13.91, 17.87, 20.93, 26.83, 34.95, 41.14, 49.38, 56.0, 57.19, 59.03, 60.75, 63.61, 66.46],
   say:["Stop six.",
@@ -621,7 +656,7 @@ const STOPS = [
   look:'Sit down and listen for a moment.',
   how:{from:'Built in Layers (5)',text:['Follow the salmon route to Strömgatan.']}},
 
- {n:7,web:'fantastic-planet-interactive',tour:'ext',title:'Fantastic Planet (interactive)',artist:'Amanda Parer',place:'Gustav Adolfs torg',maps:'Gustav Adolfs torg, Stockholm',
+ {n:7,web:'fantastic-planet-interactive',at:[59.329485,18.069171],tour:'ext',title:'Fantastic Planet (interactive)',artist:'Amanda Parer',place:'Gustav Adolfs torg',maps:'Gustav Adolfs torg, Stockholm',
   audio:'audio/07.mp3',
   times:[0, 1.03, 6.14, 9.73, 12.65, 15.2, 25.7, 30.3, 32.78, 35.02, 43.04, 47.56, 50.36, 51.87, 53.41, 55.15, 56.15, 58.23, 61.63, 62.43],
   say:["Stop seven.",
@@ -651,7 +686,7 @@ const STOPS = [
   tip:'The festival suggests looking at the map of the maze first, then finding your way through it.',
   how:{from:'Matter and Memory (6)',text:['Follow the salmon route to Gustav Adolfs torg.']}},
 
- {n:8,web:'barriere',tour:'ext',title:'Barriere',artist:'Philip Ross',place:'Karl XII:s torg',maps:'Karl XII:s torg, Stockholm',
+ {n:8,web:'barriere',at:[59.329787,18.072361],tour:'ext',title:'Barriere',artist:'Philip Ross',place:'Karl XII:s torg',maps:'Karl XII:s torg, Stockholm',
   audio:'audio/08.mp3',
   times:[0, 1.14, 3.81, 6.71, 9.17, 12.52, 18.04, 22.13, 26.24, 33.39, 37.09, 48.15, 52.21, 55.23, 57.98, 59.5, 60.98, 63.38, 70.55, 74.23],
   say:["Stop eight.",
@@ -803,7 +838,7 @@ function finished(){
 function paint(){
   const s = P.stop, onStop = view === 'stop' && s && cur === s.n;
   const atEnd = P.i >= P.lines.length;
-  const line = !s ? '' : atEnd ? 'Finished. Tap play to hear it again.' : P.lines[P.i];
+  const line = !s ? '' : atEnd ? 'Finished.' : P.lines[P.i];
   // stop page player
   if (cur != null) {
     const mine = s && cur === s.n;
@@ -816,6 +851,18 @@ function paint(){
     const pct = !mine ? 0 : P.audio ? (P.audio.duration ? P.audio.currentTime / P.audio.duration * 100 : 0) : Math.min(100, P.i / P.lines.length * 100);
     $('#bar').style.width = pct + '%';
     document.querySelectorAll('#script span').forEach((el, k) => el.classList.toggle('now', !!(mine && P.playing && k === P.i)));
+  }
+  // after the story: point to the next walk
+  if (cur != null) {
+    const mine = s && cur === s.n, cs = byN(cur);
+    let nx = '';
+    if (mine && atEnd && !P.playing) {
+      const i = ORDER.indexOf(cur), n = byN(ORDER[i + 1]);
+      const mins = n && cs.at && n.at ? ` · ${walkMin(dist(cs.at, n.at))} min walk` : '';
+      nx = n ? `<div class="nextc"><b>Next: ${esc(n.title)}${mins}</b><div class="row"><button class="btn gold" type="button" data-to="${n.n}">Walk to stop ${n.n}</button><button class="btn ghost" type="button" data-again>Play again</button></div></div>`
+             : `<div class="nextc"><b>That’s the last artwork.</b><span>Head north via Kungsträdgårdsgatan to ${esc(OFFICE.name)}, ${esc(OFFICE.addr)}.</span><div class="row"><a class="btn gold" href="${mapsUrl(OFFICE.maps)}" target="_blank" rel="noopener">Directions to the office</a><button class="btn ghost" type="button" data-again>Play again</button></div></div>`;
+    }
+    if ($('#sNext').dataset.k !== nx) { $('#sNext').innerHTML = nx; $('#sNext').dataset.k = nx; }
   }
   // mini player: shown while something is loaded and you're not looking at it
   const showMini = s && (P.playing || (P.i > 0 && !atEnd)) && !onStop;
@@ -879,16 +926,12 @@ function drawStop(n){
     const rec = !!s.audio;   // recorded voice-over: the captions follow its own script, shown as a transcript
     html = `<div ${rec ? '' : 'id="script" '}class="script"><h3>About the artwork</h3><p>${rec ? plain(s.desc) : d}</p><h3>Nobel connection</h3><p>${rec ? plain(s.nobel.replace(/^(Medicine|Chemistry|Physics|Literature|Peace) (\d{4}): /, (m,k,y) => `${PRIZE[k]}, ${y}. `)) : nb}</p></div>` +
       (rec ? `<details class="tx"><summary>Transcript of the recording</summary><p class="script" id="script">${lines.map((l,k) => `<span data-k="${k}">${esc(l)}</span>`).join(' ')}</p></details>` : '') + `
-      <div class="look"><h3>Look out for</h3><p>${esc(s.look)}</p></div>` +
+      <div class="look"><h3>Look for</h3><p>${esc(s.look)}</p></div>` +
       (s.tip ? `<p class="tip"><b>Good to know</b> ${esc(s.tip)}</p>` : '') +
       (s.web ? `<p class="note" style="margin-top:12px"><a class="ext-link" href="${WEB}${s.web}/" target="_blank" rel="noopener">Read more on the Nobel Week Lights site ↗</a></p>` : '');
-    if (s.how) {
-      html += `<h2>How to get here</h2><p class="note" style="margin-top:-6px">From ${esc(s.how.from)}</p><div class="how">${s.how.text.map(t => `<p>${esc(t)}</p>`).join('')}</div>` +
-        (s.how.map ? `<button class="map" type="button" data-zoom="${s.how.map}" aria-label="Open the route map full screen"><img src="${s.how.map}" alt="Walking route to ${esc(s.title)}, marked in yellow" loading="lazy"></button>` : '') +
-        (s.maps ? `<div class="row" style="margin-top:10px"><a class="btn ghost" href="${mapsUrl(s.maps)}" target="_blank" rel="noopener">${ICON.pin}Open in Google Maps</a></div>` : '');
-    }
   }
   $('#sBody').innerHTML = html;
+  drawWalk(s);
   const i = ORDER.indexOf(n), prev = byN(ORDER[i-1]), next = byN(ORDER[i+1]);
   const lab = x => x.n ? `${x.n} · ${esc(x.title)}` : esc(x.title);
   $('#sPN').innerHTML = (prev ? `<button class="btn" type="button" data-to="${prev.n}"><span><small>Previous</small>${lab(prev)}</span></button>` : '<span></span>') +
@@ -906,6 +949,111 @@ $('#prevLine').addEventListener('click', () => { if (P.stop !== byN(cur)) load(b
 $('#nextLine').addEventListener('click', () => { if (P.stop !== byN(cur)) load(byN(cur)); jump(1); });
 $('#sBack').addEventListener('click', () => go('route'));
 $('#introBtn').addEventListener('click', () => { go('stop/0'); play(byN(0)); });
+
+
+/* ---------- walk: live position on the overview map ---------- */
+// The overview map is a north-up Web Mercator image; this fit was made from the festival's own
+// artwork coordinates (map.nobelweeklights.se) against the numbered markers. About 1.4 m per pixel.
+const FIT = {s:2358947.409, tx:-743354.752, ty:3052372.226}, MPP = 1.38, AREA = {x0:0, y0:58, x1:1100, y1:790};
+const rad = d => d * Math.PI / 180;
+const toPx = ([lat, lon]) => [FIT.s * rad(lon) + FIT.tx, -FIT.s * Math.log(Math.tan(Math.PI / 4 + rad(lat) / 2)) + FIT.ty];
+const dist = (a, b) => { const dLa = rad(b[0] - a[0]), dLo = rad(b[1] - a[1]); const q = Math.sin(dLa / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(dLo / 2) ** 2; return 12742000 * Math.asin(Math.sqrt(q)); };
+const fmtD = m => m < 1000 ? `${Math.max(10, Math.round(m / 10) * 10)} m` : `${(m / 1000).toFixed(1)} km`;
+const walkMin = m => Math.max(1, Math.round(m * 1.3 / 75));       // streets are ~30% longer than a straight line; 4.5 km/h
+const lookFor = c => (c[1] && c[1] === c[1].toLowerCase() ? c[0].toLowerCase() + c.slice(1) : c);
+const GEO = { mode: 'geolocation' in navigator ? store.get('nl-geo', 'ask') : 'none', pos: null, err: null, id: null, dismissed: new Set() };
+function geoStart(){
+  if (GEO.id != null || GEO.mode === 'none') return;
+  GEO.err = null;
+  GEO.id = navigator.geolocation.watchPosition(
+    p => { GEO.pos = { at: [p.coords.latitude, p.coords.longitude], acc: p.coords.accuracy }; GEO.err = null; geoTick(); },
+    e => { GEO.err = e.code === 1 ? 'denied' : 'lost'; if (e.code === 1) { navigator.geolocation.clearWatch(GEO.id); GEO.id = null; } geoTick(); },
+    { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
+}
+function geoSet(mode){ GEO.mode = mode; store.set('nl-geo', mode); if (mode === 'on') geoStart(); geoTick(); }
+function walkState(s){
+  if (GEO.mode === 'none') return { k: 'none' };
+  if (GEO.mode !== 'on') return { k: GEO.mode };                  // 'ask' or 'off'
+  if (GEO.err === 'denied' || (!GEO.pos && GEO.err)) return { k: 'none' };
+  if (!GEO.pos) return { k: 'finding' };
+  const d = dist(GEO.pos.at, s.at), acc = GEO.pos.acc, [x, y] = toPx(GEO.pos.at);
+  if (d <= 35 || (acc <= 40 && d - acc <= 10)) return { k: 'here', d, acc };
+  if (d > 2500 || x < AREA.x0 || x > AREA.x1 || y < AREA.y0 || y > AREA.y1) return { k: 'far', d, acc };
+  return { k: 'walk', d, acc };
+}
+function walkStatus(s, st){
+  const follow = 'Follow the line on the map, and tap play when you see the artwork.';
+  switch (st.k) {
+    case 'ask': return `<div class="wst"><b>See yourself on the map?</b><span>Your location stays on this phone. It’s only used to guide you to each artwork.</span><div class="row"><button class="btn gold sm" type="button" data-geo="on">Show my location</button><button class="btn ghost sm" type="button" data-geo="off">Not now</button></div></div>`;
+    case 'off': return `<div class="wst"><b>On your way to ${esc(s.title)}</b><span>${follow}</span><button class="linkbtn" type="button" data-geo="on">Show my location</button></div>`;
+    case 'none': return `<div class="wst"><b>We can’t see where you are.</b><span>${follow}</span></div>`;
+    case 'finding': return `<div class="wst"><b>Finding you…</b><span>This takes a few seconds outdoors.</span></div>`;
+    case 'far': return `<div class="wst"><b>You’re not near the route yet.</b><span>The map will show you once you’re close to ${esc(s.place)}.</span></div>`;
+    case 'here': return `<div class="wst here"><b>You’re here.</b>${s.photo ? `<span>Look for ${esc(lookFor(s.photo.caption))}.</span>` : ''}<div class="row"><button class="btn gold" type="button" data-play>${ICON.play}Play the story</button></div></div>`;
+    default: return `<div class="wst"><b>On your way to ${esc(s.title)}</b><span>${fmtD(st.d)} · about ${walkMin(st.d)} min</span>${st.acc > 50 ? `<span>Your location is rough here. Use the photo to find the artwork.</span>` : ''}<div class="row"><button class="btn ghost sm" type="button" data-play>I’m here: play</button></div></div>`;
+  }
+}
+function drawWalk(s){
+  const box = $('#sWalk');
+  if (!s.at) { box.innerHTML = ''; return; }
+  const done = seen.has(s.n) || (P.stop === s && P.i > 0);
+  const how = s.how ? `<div class="howtx"><p class="note" style="margin-bottom:4px">From ${esc(s.how.from)}</p>${s.how.text.map(t => `<p>${esc(t)}</p>`).join('')}` +
+      (s.maps ? `<div class="row" style="margin:10px 0 4px"><a class="btn ghost sm" href="${mapsUrl(s.maps)}" target="_blank" rel="noopener">${ICON.pin}Open in Google Maps</a></div>` : '') +
+      (s.how.map ? `<details><summary>Street-level route photo</summary><button class="map" type="button" data-zoom="${s.how.map}" aria-label="Open the street-level route full screen"><img src="${s.how.map}" alt="Walking route to ${esc(s.title)}, marked in yellow" loading="lazy"></button></details>` : '') + `</div>` : '';
+  box.innerHTML = `<details class="walk" id="walkBox"${done ? '' : ' open'}><summary>How to get here</summary>
+    <div id="wStatus" aria-live="polite"></div>
+    <div class="wmap" id="wMap" role="img" aria-label="Map showing ${esc(s.title)}${GEO.mode === 'on' ? ' and your position' : ''}"><img src="img/map-overview.jpg" alt=""><i class="acc" hidden></i><i class="tg${s.tour === 'ext' ? ' ext' : ''}"></i><i class="me" hidden></i></div>
+    ${how}</details>`;
+  updateWalk(s, true);
+}
+let lastStatus = '';
+function updateWalk(s, force){
+  const box = $('#wMap'); if (!box || !s || !s.at) return;
+  const st = walkState(s), html = walkStatus(s, st);
+  if (force || html !== lastStatus) { $('#wStatus').innerHTML = html; lastStatus = html; }
+  const W = box.clientWidth, H = box.clientHeight; if (!W) return;
+  const T = toPx(s.at), me = GEO.pos && (st.k === 'walk' || st.k === 'here') ? toPx(GEO.pos.at) : null;
+  const pts = me ? [T, me] : [T];
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  let k = Math.min(W / (Math.max(...xs) - Math.min(...xs) + 140), H / (Math.max(...ys) - Math.min(...ys) + 140));
+  k = Math.max(W / (AREA.x1 - AREA.x0), Math.min(me ? 1 : 0.8, k));
+  let ox = W / 2 - (Math.max(...xs) + Math.min(...xs)) / 2 * k, oy = H / 2 - (Math.max(...ys) + Math.min(...ys)) / 2 * k;
+  ox = Math.min(-AREA.x0 * k, Math.max(W - AREA.x1 * k, ox)); oy = Math.min(-AREA.y0 * k, Math.max(H - AREA.y1 * k, oy));
+  box.querySelector('img').style.transform = `translate(${ox}px,${oy}px) scale(${k})`;
+  const put = (el, p) => { el.style.left = (p[0] * k + ox) + 'px'; el.style.top = (p[1] * k + oy) + 'px'; };
+  put(box.querySelector('.tg'), T);
+  const dot = box.querySelector('.me'), acc = box.querySelector('.acc');
+  dot.hidden = acc.hidden = !me;
+  if (me) { put(dot, me); put(acc, me); const r = Math.min(400, GEO.pos.acc / MPP * k); acc.style.width = acc.style.height = 2 * r + 'px'; }
+}
+function updateNear(){
+  const bar = $('#near');
+  let best = null;
+  if (GEO.mode === 'on' && GEO.pos && GEO.pos.acc <= 60) for (const s of ART) {
+    if (!s.at || seen.has(s.n) || GEO.dismissed.has(s.n)) continue;
+    const d = dist(GEO.pos.at, s.at);
+    if (d <= 35 && (!best || d < best.d)) best = { s, d };
+  }
+  const show = best && !(view === 'stop' && cur === best.s.n) && !(P.playing && P.stop === best.s);
+  bar.hidden = !show;
+  if (show) { bar.dataset.n = best.s.n; $('#nNum').textContent = best.s.n; $('#nNum').className = 'num' + (best.s.tour === 'ext' ? ' ext' : ''); $('#nText').textContent = `You’re at ${best.s.title}.`; }
+}
+function geoTick(){ if (view === 'stop' && cur) updateWalk(byN(cur)); updateNear(); }
+$('#sWalk').addEventListener('click', e => {
+  const g = e.target.closest('[data-geo]'); if (g) { geoSet(g.dataset.geo); return; }
+  if (e.target.closest('[data-play]')) { const s = byN(cur); const wb = $('#walkBox'); if (wb) wb.open = false; play(s); $('#player').scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+});
+$('#near').addEventListener('click', e => {
+  const n = +$('#near').dataset.n;
+  if (e.target.closest('#nX')) { GEO.dismissed.add(n); updateNear(); return; }
+  if (e.target.closest('#nGo')) go('stop/' + n);
+});
+$('#sNext').addEventListener('click', e => {
+  const b = e.target.closest('[data-to]'); if (b) { go('stop/' + b.dataset.to); return; }
+  if (e.target.closest('[data-again]')) { const s = byN(cur); P.i = 0; if (P.audio) P.audio.currentTime = 0; play(s); }
+});
+window.addEventListener('resize', () => { if (view === 'stop' && cur) updateWalk(byN(cur)); });
+if (GEO.mode === 'on') geoStart();
 
 /* ---------- mini player ---------- */
 $('#mini').addEventListener('click', e => { if (e.target.closest('#mPlay')) { toggle(); return; } if (P.stop) go('stop/' + P.stop.n); });
@@ -949,6 +1097,7 @@ function show(){
   if (m) drawStop(+m[1]); else cur = null;
   if (view === 'keypad') showTyped();
   closeZoom(); $('#main').scrollTop = 0; paint();
+  if (typeof updateNear === 'function') updateNear();
 }
 function go(v){ if (location.hash !== '#/' + v) history.pushState(null, '', '#/' + v); show(); }
 window.addEventListener('popstate', show);

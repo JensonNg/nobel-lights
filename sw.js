@@ -1,5 +1,5 @@
 // Nobel Lights offline support. Bump V when the file list changes.
-const V = 'nl-v8';
+const V = 'nl-v9';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png',
   './img/logo-son-nguyen.svg',
   './fonts/inter-latin-wght-normal.woff2', './fonts/inter-latin-ext-wght-normal.woff2',
