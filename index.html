@@ -17,7 +17,7 @@
 /* Colours and type follow the Son Nguyen design system (dark theme): ground, surface,
    ink and muted for the night, Solar Gold for "now playing" and headings, Amber for links,
    Cinzel for headings and Inter for everything else (both stored in fonts/ for offline use).
-   Blue and green numbers stay: they match the main and extended routes on the printed map. */
+   Tour colours are Mitigram's: Teal for the main tour, Salmon for the extended tour. */
 @font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Cinzel;font-style:normal;font-display:swap;font-weight:400;src:url(fonts/cinzel-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -28,7 +28,7 @@
  --bg:#0a0a0a;--bg2:#0a0a0a;--surf:#111111;--surf2:#1c1c1c;--line:#222222;--divider:#333333;
  --hair:rgb(242 201 76/.15);
  --ink:#cccccc;--muted:#888888;--amber:#f2994a;
- --main:#4f8ef7;--ext:#2fb37a;--gold:#f2c94c;--gold-ink:#111111;
+ --main:#1fb5ac;--ext:#fa8a78;--on-tour:#111111;--gold:#f2c94c;--gold-ink:#111111;
  --display:Cinzel,Georgia,serif;
  --r:20px}
 *{box-sizing:border-box;min-width:0}
@@ -55,7 +55,7 @@ p{margin:0 0 10px}
 .btn svg{width:18px;height:18px;flex:none}
 button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.num{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;flex:none;background:var(--main);color:#fff;font-variant-numeric:tabular-nums}
+.num{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;flex:none;background:var(--main);color:var(--on-tour);font-variant-numeric:tabular-nums}
 .num.ext{background:var(--ext)}
 .num.alt{background:var(--surf2);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
 .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
@@ -82,7 +82,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .stopbtn span{font-size:14px;color:var(--muted);grid-column:1}
 .stopbtn .go{grid-row:1/span 2;grid-column:2;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--surf2)}
 .stopbtn .go svg{width:16px;height:16px}
-.stopbtn.seen b::after{content:" ✓";color:var(--ext)}
+.stopbtn.seen b::after{content:" ✓";color:var(--muted)}
 .stopbtn.playing{box-shadow:0 0 0 2px var(--gold)}
 .stopbtn.ph{grid-template-columns:64px minmax(0,1fr) auto;padding-left:10px}
 .stopbtn.ph .th{grid-row:1/span 2;grid-column:1;width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--surf2)}
@@ -139,7 +139,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .pad .ok{background:var(--gold);color:var(--gold-ink)}
 .pad .clr{font-size:17px}
 .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin-top:16px}
-.chips button{min-height:44px;border-radius:12px;border:0;font:700 15px Inter,system-ui,sans-serif;color:#fff;background:var(--main);cursor:pointer}
+.chips button{min-height:44px;border-radius:12px;border:0;font:700 15px Inter,system-ui,sans-serif;color:var(--on-tour);background:var(--main);cursor:pointer}
 .chips button.ext{background:var(--ext)}
 /* info */
 .info li{margin-bottom:8px}
@@ -178,7 +178,7 @@ nav button[aria-current=page]{color:var(--gold);font-weight:600}
   </div>
   <div class="row" style="margin:12px 0 4px"><button class="btn gold" type="button" id="introBtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Play the welcome</button></div>
   <div class="facts"><div><b>8</b><span>main tour stops</span></div><div><b>+6</b><span>if you keep walking</span></div><div><b>16–22</b><span>lights on</span></div></div>
-  <button class="map" type="button" data-zoom="img/map-overview.jpg" aria-label="Open the route map full screen"><img src="img/map-overview.jpg" alt="Route map: the main tour in blue from Strandvägen past stops 9 to 14 to City Hall, the extended tour in green through stops 3 to 8, and the way to the office" width="1100" height="860"></button>
+  <button class="map" type="button" data-zoom="img/map-overview.jpg" aria-label="Open the route map full screen"><img src="img/map-overview.jpg" alt="Route map: the main tour in teal from Strandvägen past stops 9 to 14 to City Hall, the extended tour in salmon through stops 3 to 8, and the way to the office" width="1100" height="860"></button>
   <div class="legend"><span><i style="background:var(--main)"></i>Main tour</span><span><i style="background:var(--ext)"></i>Extended tour</span><span>Tap the map to zoom</span></div>
   <h2>The route</h2>
   <ol class="route" id="route"></ol>
@@ -544,7 +544,7 @@ const STOPS = [
   desc:'Six architectural experiments interpret Nobel-related ideas through space, materials and sensory experiences.',
   nobel:'The structures are Box of Senses, Fly Catcher, Wood on Wood, Blue Canopy, Shelter in the City and Aleph. Their inspirations span science and literature, including Gustaf Dalén and Tomas Tranströmer.',
   look:'Explore how the six structures differ.',
-  how:{from:'City Hall',text:['From City Hall, continue east along the green extended route to Klara Mälarstrand.']}},
+  how:{from:'City Hall',text:['From City Hall, continue east along the salmon extended route to Klara Mälarstrand.']}},
 
  {n:4,web:'the-sea-is-history',tour:'ext',title:'The Sea Is History',artist:'Teddy Goitom',place:'Rödbodtorget',maps:'Rödbodtorget, Stockholm',
   audio:'audio/04.mp3',
@@ -570,7 +570,7 @@ const STOPS = [
   desc:'A 360-degree video and sound installation uses the sea to carry memories of migration, loss and survival. Images and voices meet without a fixed beginning or end.',
   nobel:'Literature 1992: Derek Walcott’s poem of the same name inspires the work, which asks whose stories are told and whose experiences are left out of history books.',
   look:'View the installation from different sides.',
-  how:{from:'Making Experiences (3)',text:['Follow the green route east to Rödbodtorget.']}},
+  how:{from:'Making Experiences (3)',text:['Follow the salmon route east to Rödbodtorget.']}},
 
  {n:5,web:'built-in-layers',tour:'ext',title:'Built in Layers',artist:'Beckmans College of Design',place:'Konstakademien',maps:'Konstakademien, Stockholm',
   audio:'audio/05.mp3',
@@ -593,7 +593,7 @@ const STOPS = [
   desc:'Changing layers of light evoke the structure and properties of graphene. The work was created by product designers Siri Gerda Lövén and Kanja Victoria Johansson.',
   nobel:'Physics 2010: Andre Geim and Konstantin Novoselov were recognised for experiments with graphene, a two-dimensional carbon material with properties that open up new technological possibilities.',
   look:'Watch how the layers change and interact.',
-  how:{from:'The Sea Is History (4)',text:['Follow the green route to Konstakademien.']}},
+  how:{from:'The Sea Is History (4)',text:['Follow the salmon route to Konstakademien.']}},
 
  {n:6,web:'matter-and-memory',tour:'ext',title:'Matter and Memory',artist:'The Royal College of Music',place:'Strömgatan',maps:'Strömgatan, Stockholm',
   audio:'audio/06.mp3',
@@ -619,7 +619,7 @@ const STOPS = [
   desc:'Illuminated benches invite visitors to listen to sound works by music students, connecting music with scientific and literary ideas.',
   nobel:'Five inspirations: Annie Ernaux (2022), Svetlana Alexievich (2015), Peter Higgs and François Englert (2013), Arno Penzias and Robert Wilson (1978), and Henri Bergson (1927). Themes include memory, human experience, particle mass and cosmic background radiation.',
   look:'Sit down and listen for a moment.',
-  how:{from:'Built in Layers (5)',text:['Follow the green route to Strömgatan.']}},
+  how:{from:'Built in Layers (5)',text:['Follow the salmon route to Strömgatan.']}},
 
  {n:7,web:'fantastic-planet-interactive',tour:'ext',title:'Fantastic Planet (interactive)',artist:'Amanda Parer',place:'Gustav Adolfs torg',maps:'Gustav Adolfs torg, Stockholm',
   audio:'audio/07.mp3',
@@ -649,7 +649,7 @@ const STOPS = [
   nobel:'Medicine 2014: John O’Keefe, May-Britt Moser and Edvard Moser discovered cells that help the brain navigate and recognise places.',
   look:'Try the maze and test your internal positioning system.',
   tip:'The festival suggests looking at the map of the maze first, then finding your way through it.',
-  how:{from:'Matter and Memory (6)',text:['Follow the green route to Gustav Adolfs torg.']}},
+  how:{from:'Matter and Memory (6)',text:['Follow the salmon route to Gustav Adolfs torg.']}},
 
  {n:8,web:'barriere',tour:'ext',title:'Barriere',artist:'Philip Ross',place:'Karl XII:s torg',maps:'Karl XII:s torg, Stockholm',
   audio:'audio/08.mp3',
@@ -678,7 +678,7 @@ const STOPS = [
   desc:'A curtain of vertical light beams separates visitors. One person can influence a beam, but opening the whole curtain requires people to work together.',
   nobel:'Peace 1983: Lech Wałęsa was recognised for his nonviolent struggle for trade union and human rights. The work commemorates the peaceful Leipzig demonstration of 9 October 1989, when 70,000 people demanded democracy and freedom.',
   look:'Try opening the light curtain together.',
-  how:{from:'Fantastic Planet (7)',text:['Follow the green route to Karl XII:s torg. From here, head north via Kungsträdgårdsgatan to the office.']}}
+  how:{from:'Fantastic Planet (7)',text:['Follow the salmon route to Karl XII:s torg. From here, head north via Kungsträdgårdsgatan to the office.']}}
 ];
 const WEB = 'https://www.nobelprizemuseum.se/en/nobel-week-lights/festival-2026/';
 const OFFICE = {name:'Mitigram',addr:'Birger Jarlsgatan 57A',maps:'Birger Jarlsgatan 57A, Stockholm'};
