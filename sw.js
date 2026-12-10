@@ -1,7 +1,8 @@
 // Nobel Lights offline support. Bump V when the file list changes.
-const V = 'nl-v2';
+const V = 'nl-v3';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png',
-  './img/map-overview.jpg', './img/route-start.jpg', './img/route-9-13.jpg', './img/route-palace.jpg', './img/route-cityhall.jpg'];
+  './img/map-overview.jpg', './img/route-start.jpg', './img/route-9-13.jpg', './img/route-palace.jpg', './img/route-cityhall.jpg',
+  './audio/00.mp3'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -27,6 +28,13 @@ self.addEventListener('fetch', e => {
     return;
   }
 
+  // Recorded narration: served from the cache, including the partial (Range)
+  // requests Safari makes for audio, so it also plays offline.
+  if (url.origin === location.origin && url.pathname.includes('/audio/')) {
+    e.respondWith(audio(req));
+    return;
+  }
+
   // Maps, icons, manifest and the Inter font: cached copy first, refreshed in the background.
   const fonts = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
   if (url.origin === location.origin || fonts) {
@@ -39,3 +47,25 @@ self.addEventListener('fetch', e => {
     }));
   }
 });
+
+async function audio(req) {
+  const cache = await caches.open(V);
+  let res = await cache.match(req.url, { ignoreSearch: true });
+  if (!res) {
+    try {
+      res = await fetch(req.url);                   // whole file, no Range
+      if (res.ok) await cache.put(req.url, res.clone());
+    } catch (e) { return fetch(req); }
+  }
+  const range = req.headers.get('range');
+  if (!range || !res.ok) return res;
+  const buf = await res.arrayBuffer(), size = buf.byteLength;
+  const m = /bytes=(\d*)-(\d*)/.exec(range) || [];
+  let start = m[1] ? +m[1] : 0, end = m[2] ? +m[2] : size - 1;
+  if (!m[1] && m[2]) { start = size - +m[2]; end = size - 1; }   // suffix range
+  end = Math.min(end, size - 1);
+  return new Response(buf.slice(start, end + 1), { status: 206, headers: {
+    'Content-Type': res.headers.get('Content-Type') || 'audio/mpeg',
+    'Content-Range': `bytes ${start}-${end}/${size}`,
+    'Content-Length': String(end - start + 1), 'Accept-Ranges': 'bytes' } });
+}
