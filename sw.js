@@ -1,7 +1,11 @@
 // Nobel Lights offline support. Bump V when the file list changes.
 const V = 'nl-v8';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png',
-  './img/logo-son-nguyen.svg', './img/map-overview.jpg', './img/route-start.jpg', './img/route-9-13.jpg', './img/route-palace.jpg', './img/route-cityhall.jpg',
+  './img/logo-son-nguyen.svg',
+  './fonts/inter-latin-wght-normal.woff2', './fonts/inter-latin-ext-wght-normal.woff2',
+  './fonts/cinzel-latin-400-normal.woff2', './fonts/cinzel-latin-ext-400-normal.woff2',
+  './fonts/cinzel-latin-700-normal.woff2', './fonts/cinzel-latin-ext-700-normal.woff2',
+  './img/map-overview.jpg', './img/route-start.jpg', './img/route-9-13.jpg', './img/route-palace.jpg', './img/route-cityhall.jpg',
   './audio/00.mp3', './audio/01.mp3', './audio/02.mp3', './audio/03.mp3', './audio/04.mp3',
   './audio/05.mp3', './audio/06.mp3', './audio/07.mp3', './audio/08.mp3', './audio/09.mp3', './audio/10.mp3',
   './audio/11.mp3', './audio/12.mp3', './audio/13.mp3', './audio/14.mp3',
