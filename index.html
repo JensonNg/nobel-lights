@@ -29,10 +29,11 @@
 html,body{height:100%}
 body{margin:0;background:var(--bg2);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;display:flex;justify-content:center;overflow-x:clip;-webkit-text-size-adjust:100%}
 .app{width:100%;max-width:560px;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;background:var(--bg);box-shadow:0 0 0 1px var(--line)}
-header{padding:calc(12px + env(safe-area-inset-top,0px)) 18px 10px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line)}
+header{padding:calc(12px + env(safe-area-inset-top,0px)) 18px 10px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
 .brand{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .brand b{color:var(--ink)}
-.date{font-size:12px;font-weight:600;color:var(--teal);white-space:nowrap}
+.logo{display:block;height:32px;width:auto;flex:none}
+@media (max-width:359px){.logo{height:25px}}
 main{overflow-y:auto;padding:18px 16px 32px;scroll-behavior:smooth}
 section[data-view]{display:none}
 section[data-view].on{display:block}
@@ -160,7 +161,7 @@ nav button[aria-current=page]{color:var(--gold);font-weight:600}
 </head>
 <body>
 <div class="app">
-<header><div class="brand"><b>Mitigram</b> / Nobel Lights</div><div class="date">Fri 11 Dec · 19:00</div></header>
+<header><div class="brand"><b>Mitigram</b> / Nobel Lights</div><img class="logo" src="img/logo-son-nguyen.svg" alt="Son Nguyen" width="98" height="32"></header>
 <main id="main">
 
 <section data-view="route" aria-labelledby="t-route">
