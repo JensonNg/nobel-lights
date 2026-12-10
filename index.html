@@ -12,33 +12,40 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Nobel Lights">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0a1420">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0a0a0a">
 <style>
-/* A night walk, so the guide is dark on purpose: easy on the eyes outdoors at 19:00,
-   kind to batteries, and the installations stay the brightest thing in view.
-   Blue and green numbers match the main and extended routes on the printed map;
-   warm gold is kept for "now playing", the one light that matters on screen. */
+/* Colours and type follow the Son Nguyen design system (dark theme): ground, surface,
+   ink and muted for the night, Solar Gold for "now playing" and headings, Amber for links,
+   Cinzel for headings and Inter for everything else (both stored in fonts/ for offline use).
+   Tour colours are Mitigram's: Teal for the main tour, Salmon for the extended tour. */
+@font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Cinzel;font-style:normal;font-display:swap;font-weight:400;src:url(fonts/cinzel-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Cinzel;font-style:normal;font-display:swap;font-weight:400;src:url(fonts/cinzel-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Cinzel;font-style:normal;font-display:swap;font-weight:700;src:url(fonts/cinzel-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Cinzel;font-style:normal;font-display:swap;font-weight:700;src:url(fonts/cinzel-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:dark;
- --bg:#0a1420;--bg2:#060d16;--surf:#122031;--surf2:#1a2b3f;--line:#253a51;
- --ink:#f2f5f8;--muted:#a3b3c4;--teal:#62c4cb;
- --main:#4f8ef7;--ext:#2fb37a;--gold:#f6c96b;--gold-ink:#231803;
+ --bg:#0a0a0a;--bg2:#0a0a0a;--surf:#111111;--surf2:#1c1c1c;--line:#222222;--divider:#333333;
+ --hair:rgb(242 201 76/.15);
+ --ink:#cccccc;--muted:#888888;--amber:#f2994a;
+ --main:#00a19a;--ext:#f4826e;--on-tour:#111111;--gold:#f2c94c;--gold-ink:#111111;
+ --display:Cinzel,Georgia,serif;
  --r:20px}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg2);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;display:flex;justify-content:center;overflow-x:clip;-webkit-text-size-adjust:100%}
 .app{width:100%;max-width:560px;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;background:var(--bg);box-shadow:0 0 0 1px var(--line)}
-header{padding:calc(12px + env(safe-area-inset-top,0px)) 18px 10px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line)}
-.brand{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+header{padding:calc(12px + env(safe-area-inset-top,0px)) 18px 10px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--hair)}
+.brand{font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
 .brand b{color:var(--ink)}
-.date{font-size:12px;font-weight:600;color:var(--teal);white-space:nowrap}
+.logo{display:block;height:32px;width:auto;flex:none}
+@media (max-width:359px){.logo{height:25px}.brand{letter-spacing:1px}}
 main{overflow-y:auto;padding:18px 16px 32px;scroll-behavior:smooth}
 section[data-view]{display:none}
 section[data-view].on{display:block}
-h1{font-size:32px;line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;font-weight:700;text-wrap:balance}
-h2{font-size:20px;line-height:1.25;margin:26px 0 10px;font-weight:700}
-h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:22px 0 6px;font-weight:700}
+h1{font-family:var(--display);color:var(--gold);font-size:32px;line-height:1.15;margin:0 0 8px;font-weight:700;text-wrap:balance}
+h2{font-family:var(--display);font-size:21px;line-height:1.25;margin:26px 0 10px;font-weight:700}
+h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin:22px 0 6px;font-weight:700}
 p{margin:0 0 10px}
 .lead{color:var(--muted)}
 .card{background:var(--surf);border-radius:var(--r);padding:16px;box-shadow:0 0 0 1px var(--line)}
@@ -48,7 +55,7 @@ p{margin:0 0 10px}
 .btn svg{width:18px;height:18px;flex:none}
 button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.num{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;flex:none;background:var(--main);color:#fff;font-variant-numeric:tabular-nums}
+.num{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;flex:none;background:var(--main);color:var(--on-tour);font-variant-numeric:tabular-nums}
 .num.ext{background:var(--ext)}
 .num.alt{background:var(--surf2);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
 .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
@@ -66,7 +73,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .legend i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
 .route{list-style:none;margin:8px 0 0;padding:0}
 .route li{position:relative;padding-left:52px}
-.route li::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--line)}
+.route li::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--divider)}
 .route li:first-child::before{top:22px}.route li:last-child::before{bottom:auto;height:22px}
 .route .dot{position:absolute;left:0;top:10px}
 .leg{font-size:14px;color:var(--muted);padding:4px 0 10px}
@@ -75,7 +82,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .stopbtn span{font-size:14px;color:var(--muted);grid-column:1}
 .stopbtn .go{grid-row:1/span 2;grid-column:2;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--surf2)}
 .stopbtn .go svg{width:16px;height:16px}
-.stopbtn.seen b::after{content:" ✓";color:var(--ext)}
+.stopbtn.seen b::after{content:" ✓";color:var(--muted)}
 .stopbtn.playing{box-shadow:0 0 0 2px var(--gold)}
 .stopbtn.ph{grid-template-columns:64px minmax(0,1fr) auto;padding-left:10px}
 .stopbtn.ph .th{grid-row:1/span 2;grid-column:1;width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--surf2)}
@@ -92,10 +99,10 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .split p{font-size:15px}
 .finish{padding:12px 14px;border-radius:16px;background:var(--surf);box-shadow:0 0 0 1px var(--line)}
 /* stop */
-.back{display:block;margin-bottom:6px;background:none;border:0;color:var(--teal);font:600 15px Inter,system-ui,sans-serif;min-height:44px;padding:0;cursor:pointer}
+.back{display:block;margin-bottom:6px;background:none;border:0;color:var(--amber);font:600 15px Inter,system-ui,sans-serif;min-height:44px;padding:0;cursor:pointer}
 .where{color:var(--muted);margin-bottom:14px}
-.player{background:linear-gradient(160deg,#1d2f45,#14233a);border-radius:24px;padding:18px;box-shadow:0 0 0 1px var(--line)}
-.player.on{box-shadow:0 0 0 2px var(--gold),0 0 40px -10px rgb(246 201 107/.45)}
+.player{background:var(--surf);border-radius:24px;padding:18px;box-shadow:0 0 0 1px var(--line)}
+.player.on{box-shadow:0 0 0 2px var(--gold),0 0 40px -10px rgb(242 201 76/.45)}
 .cap{font-size:20px;line-height:1.4;font-weight:600;min-height:3.2em;margin-bottom:14px}
 .cap.idle{color:var(--muted);font-weight:500;font-size:17px}
 .bar{height:6px;border-radius:999px;background:var(--surf2);overflow:hidden;margin-bottom:14px}
@@ -105,19 +112,19 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .round svg{width:22px;height:22px}
 .play{width:76px;height:76px;border-radius:50%;border:0;background:var(--gold);color:var(--gold-ink);display:grid;place-items:center;cursor:pointer}
 .play svg{width:32px;height:32px}
-.look{margin-top:18px;padding:14px 16px;border-radius:16px;background:rgb(246 201 107/.1);box-shadow:inset 0 0 0 1.5px rgb(246 201 107/.55)}
+.look{margin-top:18px;padding:14px 16px;border-radius:16px;background:rgb(242 201 76/.1);box-shadow:inset 0 0 0 1.5px rgb(242 201 76/.55)}
 .look h3{color:var(--gold);margin-top:0}
 .look p{font-size:18px;font-weight:600;margin:0}
 .script{margin-top:6px}
 .script span{border-radius:6px;cursor:pointer;transition:background .2s}
-.script span.now{background:rgb(246 201 107/.22)}
+.script span.now{background:rgb(242 201 76/.22)}
 .how{margin-top:10px}
 .tx{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--surf);box-shadow:0 0 0 1px var(--line)}
-.tx summary{cursor:pointer;font-weight:600;color:var(--teal);min-height:28px}
+.tx summary{cursor:pointer;font-weight:600;color:var(--amber);min-height:28px}
 .tx p{margin:10px 0 0}
 .tip{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:var(--surf);box-shadow:0 0 0 1px var(--line);font-size:15px}
-.tip b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:2px}
-.ext-link,.info a{color:var(--teal)}
+.tip b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin-bottom:2px}
+.ext-link,.info a{color:var(--amber)}
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
 .pn .btn{width:100%;justify-content:flex-start;text-align:left;line-height:1.2;padding:10px 14px;height:auto;min-height:56px}
 .pn .btn:last-child{justify-content:flex-end;text-align:right}
@@ -132,25 +139,25 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .pad .ok{background:var(--gold);color:var(--gold-ink)}
 .pad .clr{font-size:17px}
 .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin-top:16px}
-.chips button{min-height:44px;border-radius:12px;border:0;font:700 15px Inter,system-ui,sans-serif;color:#fff;background:var(--main);cursor:pointer}
+.chips button{min-height:44px;border-radius:12px;border:0;font:700 15px Inter,system-ui,sans-serif;color:var(--on-tour);background:var(--main);cursor:pointer}
 .chips button.ext{background:var(--ext)}
 /* info */
 .info li{margin-bottom:8px}
 .info ul{padding-left:20px;margin:0 0 6px}
 /* mini player */
-.mini{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;background:var(--surf);border-top:1px solid var(--line);cursor:pointer}
+.mini{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;background:var(--surf);border-top:1px solid var(--divider);cursor:pointer}
 .mini[hidden]{display:none}
 .mini .t{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mini .c{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mini .play{width:44px;height:44px}
 .mini .play svg{width:20px;height:20px}
 /* nav */
-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);background:var(--surf);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--divider);background:var(--surf);padding-bottom:env(safe-area-inset-bottom,0px)}
 nav button{min-height:60px;border:0;background:none;display:grid;justify-items:center;align-content:center;gap:3px;font:500 12px Inter,system-ui,sans-serif;color:var(--muted);cursor:pointer}
 nav svg{width:22px;height:22px}
 nav button[aria-current=page]{color:var(--gold);font-weight:600}
 /* zoomed map */
-.zoom{position:fixed;inset:0;z-index:10;background:rgb(3 8 14/.96);overflow:auto;display:none;padding:calc(56px + env(safe-area-inset-top,0px)) 0 24px}
+.zoom{position:fixed;inset:0;z-index:10;background:rgb(10 10 10/.96);overflow:auto;display:none;padding:calc(56px + env(safe-area-inset-top,0px)) 0 24px}
 .zoom.on{display:block}
 .zoom img{display:block;width:180%;max-width:none;height:auto}
 .zoom .x{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:11}
@@ -160,7 +167,7 @@ nav button[aria-current=page]{color:var(--gold);font-weight:600}
 </head>
 <body>
 <div class="app">
-<header><div class="brand"><b>Mitigram</b> / Nobel Lights</div><div class="date">Fri 11 Dec · 19:00</div></header>
+<header><div class="brand"><b>Mitigram</b> / Nobel Lights</div><img class="logo" src="img/logo-son-nguyen.svg" alt="Son Nguyen" width="98" height="32"></header>
 <main id="main">
 
 <section data-view="route" aria-labelledby="t-route">
@@ -171,7 +178,7 @@ nav button[aria-current=page]{color:var(--gold);font-weight:600}
   </div>
   <div class="row" style="margin:12px 0 4px"><button class="btn gold" type="button" id="introBtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Play the welcome</button></div>
   <div class="facts"><div><b>8</b><span>main tour stops</span></div><div><b>+6</b><span>if you keep walking</span></div><div><b>16–22</b><span>lights on</span></div></div>
-  <button class="map" type="button" data-zoom="img/map-overview.jpg" aria-label="Open the route map full screen"><img src="img/map-overview.jpg" alt="Route map: the main tour in blue from Strandvägen past stops 9 to 14 to City Hall, the extended tour in green through stops 3 to 8, and the way to the office" width="1100" height="860"></button>
+  <button class="map" type="button" data-zoom="img/map-overview.jpg" aria-label="Open the route map full screen"><img src="img/map-overview.jpg" alt="Route map: the main tour in teal from Strandvägen past stops 9 to 14 to City Hall, the extended tour in salmon through stops 3 to 8, and the way to the office" width="1100" height="860"></button>
   <div class="legend"><span><i style="background:var(--main)"></i>Main tour</span><span><i style="background:var(--ext)"></i>Extended tour</span><span>Tap the map to zoom</span></div>
   <h2>The route</h2>
   <ol class="route" id="route"></ol>
@@ -537,7 +544,7 @@ const STOPS = [
   desc:'Six architectural experiments interpret Nobel-related ideas through space, materials and sensory experiences.',
   nobel:'The structures are Box of Senses, Fly Catcher, Wood on Wood, Blue Canopy, Shelter in the City and Aleph. Their inspirations span science and literature, including Gustaf Dalén and Tomas Tranströmer.',
   look:'Explore how the six structures differ.',
-  how:{from:'City Hall',text:['From City Hall, continue east along the green extended route to Klara Mälarstrand.']}},
+  how:{from:'City Hall',text:['From City Hall, continue east along the salmon extended route to Klara Mälarstrand.']}},
 
  {n:4,web:'the-sea-is-history',tour:'ext',title:'The Sea Is History',artist:'Teddy Goitom',place:'Rödbodtorget',maps:'Rödbodtorget, Stockholm',
   audio:'audio/04.mp3',
@@ -563,7 +570,7 @@ const STOPS = [
   desc:'A 360-degree video and sound installation uses the sea to carry memories of migration, loss and survival. Images and voices meet without a fixed beginning or end.',
   nobel:'Literature 1992: Derek Walcott’s poem of the same name inspires the work, which asks whose stories are told and whose experiences are left out of history books.',
   look:'View the installation from different sides.',
-  how:{from:'Making Experiences (3)',text:['Follow the green route east to Rödbodtorget.']}},
+  how:{from:'Making Experiences (3)',text:['Follow the salmon route east to Rödbodtorget.']}},
 
  {n:5,web:'built-in-layers',tour:'ext',title:'Built in Layers',artist:'Beckmans College of Design',place:'Konstakademien',maps:'Konstakademien, Stockholm',
   audio:'audio/05.mp3',
@@ -586,7 +593,7 @@ const STOPS = [
   desc:'Changing layers of light evoke the structure and properties of graphene. The work was created by product designers Siri Gerda Lövén and Kanja Victoria Johansson.',
   nobel:'Physics 2010: Andre Geim and Konstantin Novoselov were recognised for experiments with graphene, a two-dimensional carbon material with properties that open up new technological possibilities.',
   look:'Watch how the layers change and interact.',
-  how:{from:'The Sea Is History (4)',text:['Follow the green route to Konstakademien.']}},
+  how:{from:'The Sea Is History (4)',text:['Follow the salmon route to Konstakademien.']}},
 
  {n:6,web:'matter-and-memory',tour:'ext',title:'Matter and Memory',artist:'The Royal College of Music',place:'Strömgatan',maps:'Strömgatan, Stockholm',
   audio:'audio/06.mp3',
@@ -612,7 +619,7 @@ const STOPS = [
   desc:'Illuminated benches invite visitors to listen to sound works by music students, connecting music with scientific and literary ideas.',
   nobel:'Five inspirations: Annie Ernaux (2022), Svetlana Alexievich (2015), Peter Higgs and François Englert (2013), Arno Penzias and Robert Wilson (1978), and Henri Bergson (1927). Themes include memory, human experience, particle mass and cosmic background radiation.',
   look:'Sit down and listen for a moment.',
-  how:{from:'Built in Layers (5)',text:['Follow the green route to Strömgatan.']}},
+  how:{from:'Built in Layers (5)',text:['Follow the salmon route to Strömgatan.']}},
 
  {n:7,web:'fantastic-planet-interactive',tour:'ext',title:'Fantastic Planet (interactive)',artist:'Amanda Parer',place:'Gustav Adolfs torg',maps:'Gustav Adolfs torg, Stockholm',
   audio:'audio/07.mp3',
@@ -642,7 +649,7 @@ const STOPS = [
   nobel:'Medicine 2014: John O’Keefe, May-Britt Moser and Edvard Moser discovered cells that help the brain navigate and recognise places.',
   look:'Try the maze and test your internal positioning system.',
   tip:'The festival suggests looking at the map of the maze first, then finding your way through it.',
-  how:{from:'Matter and Memory (6)',text:['Follow the green route to Gustav Adolfs torg.']}},
+  how:{from:'Matter and Memory (6)',text:['Follow the salmon route to Gustav Adolfs torg.']}},
 
  {n:8,web:'barriere',tour:'ext',title:'Barriere',artist:'Philip Ross',place:'Karl XII:s torg',maps:'Karl XII:s torg, Stockholm',
   audio:'audio/08.mp3',
@@ -671,7 +678,7 @@ const STOPS = [
   desc:'A curtain of vertical light beams separates visitors. One person can influence a beam, but opening the whole curtain requires people to work together.',
   nobel:'Peace 1983: Lech Wałęsa was recognised for his nonviolent struggle for trade union and human rights. The work commemorates the peaceful Leipzig demonstration of 9 October 1989, when 70,000 people demanded democracy and freedom.',
   look:'Try opening the light curtain together.',
-  how:{from:'Fantastic Planet (7)',text:['Follow the green route to Karl XII:s torg. From here, head north via Kungsträdgårdsgatan to the office.']}}
+  how:{from:'Fantastic Planet (7)',text:['Follow the salmon route to Karl XII:s torg. From here, head north via Kungsträdgårdsgatan to the office.']}}
 ];
 const WEB = 'https://www.nobelprizemuseum.se/en/nobel-week-lights/festival-2026/';
 const OFFICE = {name:'Mitigram',addr:'Birger Jarlsgatan 57A',maps:'Birger Jarlsgatan 57A, Stockholm'};
