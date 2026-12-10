@@ -83,9 +83,10 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .stopbtn.ph .go{grid-column:3}
 .photo{margin:0 0 16px}
 .photo img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:18px;background:var(--surf2)}
-.photo figcaption{display:flex;justify-content:space-between;gap:10px;margin-top:6px;font-size:12px;color:var(--muted)}
-.photo figcaption b{color:var(--ink);font-weight:600;font-size:14px}
-.photo figcaption a{color:var(--muted);white-space:nowrap}
+.photo figcaption{margin-top:8px;font-size:15px;line-height:1.4}
+.photo figcaption .lf{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+.photo figcaption b{font-weight:600}
+.photo figcaption a{display:block;margin-top:4px;font-size:12px;color:var(--muted)}
 .split{margin:6px 0 14px;padding:14px;border-radius:16px;background:var(--surf2)}
 .split b{display:block;margin-bottom:6px}
 .split p{font-size:15px}
@@ -178,7 +179,7 @@ nav button[aria-current=page]{color:var(--gold);font-weight:600}
   <span class="tag" id="sTag"></span>
   <h1 id="sTitle"></h1>
   <p class="where" id="sWhere"></p>
-  <figure class="photo" id="sPhoto" hidden><img id="sPhotoImg" alt=""><figcaption><b id="sPhotoCap"></b><a id="sPhotoCredit" target="_blank" rel="noopener"></a></figcaption></figure>
+  <figure class="photo" id="sPhoto" hidden><img id="sPhotoImg" alt=""><figcaption><span class="lf">Look for</span><b id="sPhotoCap"></b><a id="sPhotoCredit" target="_blank" rel="noopener"></a></figcaption></figure>
   <div class="player" id="player">
     <p class="cap idle" id="cap">Tap play to listen. Captions appear here.</p>
     <div class="bar"><i id="bar"></i></div>
@@ -244,7 +245,7 @@ nav button[aria-current=page]{color:var(--gold);font-weight:600}
     <li><a href="https://map.nobelweeklights.se/app/en/city/stockholm" target="_blank" rel="noopener">The festival’s own audio guide and digital map ↗</a></li>
     <li><a href="https://www.nobelprize.org/uploads/sites/2/2026/11/NWL-karta-A4.pdf" target="_blank" rel="noopener">Printable festival map (PDF) ↗</a></li>
   </ul>
-  <p class="note" style="margin-top:18px">Map images from the Mitigram guide edition. Satellite imagery ©2026 Airbus, CNES / Airbus, Maxar Technologies; map data ©2026 Google.</p>
+  <p class="note" style="margin-top:18px">Artwork photos from the Nobel Week Lights festival site: Clément Morin © Nobel Prize Outreach; Barriere by Bertram Kober. Map images from the Mitigram guide edition. Satellite imagery ©2026 Airbus, CNES / Airbus, Maxar Technologies; map data ©2026 Google.</p>
 </section>
 </main>
 
@@ -294,18 +295,21 @@ const STOPS = [
    "Let's begin."]},
 
  {n:9,web:'asklipion',tour:'main',title:'Asklipion',artist:'Emilien Guesnard',place:'Grand Hôtel',maps:'Grand Hôtel, Stockholm',
+  photo:{src:'img/stops/09.jpg',thumb:'img/stops/09-th.jpg',caption:"Glowing glass domes on the quay outside the Grand Hôtel",alt:"Photo of the artwork at night: glowing glass domes on the quay outside the Grand Hôtel",by:'Clément Morin',license:'© Nobel Prize Outreach'},
   desc:'Around a hundred illuminated glass domes containing medicinal plants evoke ancient healing temples and apothecaries. The title refers to sanctuaries dedicated to the Greek god of healing, Asclepius.',
   nobel:'Medicine 2015: Tu Youyou drew on historical Chinese medical texts to discover artemisinin from sweet wormwood. This malaria treatment has saved millions of lives.',
   look:'Look for sweet wormwood among the domes.',
   how:{from:'Strandvägen',map:'img/route-start.jpg',text:['Follow the yellow route along the waterfront towards Nybroplan, then around Nybroviken along Nybrokajen. Turn towards Nationalmuseum, passing around the Grand Hôtel block. At Södra Blasieholmshamnen, turn right and continue to Asklipion (9).','Avoid the shorter route via Stallgatan: it is narrow and trafficked. The waterfront route is more scenic and better suited to our groups.']}},
 
  {n:10,web:'submergence',tour:'main',title:'Submergence',artist:'Squidsoup',place:'Skeppsbron',maps:'Skeppsbron, Stockholm',
+  photo:{src:'img/stops/10.jpg',thumb:'img/stops/10-th.jpg',caption:"A field of hanging blue lights on Skeppsbron",alt:"Photo of the artwork at night: a field of hanging blue lights on Skeppsbron",by:'Clément Morin',license:'© Nobel Prize Outreach'},
   desc:'Step inside a field of glowing points of light, reminiscent of luminous marine organisms. Squidsoup combines digital technology with physical space.',
   nobel:'Chemistry 2008: Osamu Shimomura, Martin Chalfie and Roger Y. Tsien were awarded the prize for the discovery and development of green fluorescent protein (GFP). It enables researchers to observe biological processes, including tumour growth.',
   look:'Walk slowly through the changing colours.',
   how:{from:'Asklipion (9)',map:'img/route-9-13.jpg',text:['From Grand Hôtel (9), cross Strömbron to Submergence (10).']}},
 
  {n:11,web:'ocean-us',tour:'main',title:'Ocean Us',artist:'Husbygårdsskolan, classes 5A and 5C',place:'Strömparterren',maps:'Strömparterren, Stockholm',
+  photo:{src:'img/stops/11.jpg',thumb:'img/stops/11-th.jpg',caption:"Glowing aquarium screens by the water at Strömparterren",alt:"Photo of the artwork at night: glowing aquarium screens by the water at Strömparterren",by:'Clément Morin',license:'© Nobel Prize Outreach'},
   desc:'Pupils from classes 5A and 5C, supported by Dorian Collective, created a digital underwater world after exploring marine biodiversity and human impacts on the ocean.',
   nobel:'Peace 2007: Al Gore and the IPCC were recognised for their work on knowledge about climate change. The artwork highlights both the beauty and vulnerability of the ocean.',
   look:'Discover the sea creatures created by the children.',
@@ -313,6 +317,7 @@ const STOPS = [
   how:{from:'Submergence (10)',map:'img/route-9-13.jpg',text:['Follow Slottskajen to Norrbro and visit Ocean Us (11) on Strömparterren.']}},
 
  {n:12,web:'displaced',tour:'main',title:'Displaced',artist:'Alexander Reichstein',place:'Norrbro',maps:'Norrbro, Stockholm',
+  photo:{src:'img/stops/12.jpg',thumb:'img/stops/12-th.jpg',caption:"Blue neon figures walking in front of the Parliament building",alt:"Photo of the artwork at night: blue neon figures walking in front of the Parliament building",by:'Clément Morin',license:'© Nobel Prize Outreach'},
   desc:'Walking silhouettes represent people forced to leave their homes. The installation draws attention to individual lives behind reports of war and displacement.',
   nobel:'Peace 1922: Fridtjof Nansen was recognised for humanitarian work after the First World War. The Nansen passport gave stateless refugees identity documents that helped them travel, work and seek protection.',
   look:'Pause by the figures and listen to their stories.',
@@ -320,12 +325,14 @@ const STOPS = [
   how:{from:'Ocean Us (11)',map:'img/route-9-13.jpg',text:['Cross to Displaced (12).']}},
 
  {n:13,web:'cast-away',tour:'main',title:'Cast Away',artist:'Anni Laukka',place:'Mynttorget',maps:'Mynttorget, Stockholm',
+  photo:{src:'img/stops/13.jpg',thumb:'img/stops/13-th.jpg',caption:"Sculptures of sea waste casting shadows on a white wall",alt:"Photo of the artwork at night: sculptures of sea waste casting shadows on a white wall",by:'Clément Morin',license:'© Nobel Prize Outreach'},
   desc:'Discarded plastic and fishing gear become sculptures whose shadows reveal new images. The objects carry traces of human activity.',
   nobel:'Peace 2007: Al Gore and the IPCC were recognised for building knowledge about human-caused climate change and laying foundations for action.',
   look:'Compare the objects with the images formed by their shadows.',
   how:{from:'Displaced (12)',map:'img/route-9-13.jpg',text:['Follow the waterfront beside Parliament and cross Stallbron to Cast Away (13).']}},
 
  {n:14,web:'sol-machina',tour:'main',title:'SOL MACHINA',artist:'H3',place:'Nobel Prize Museum courtyard, Källargränd 4',
+  photo:{src:'img/stops/14.jpg',thumb:'img/stops/14-th.jpg',caption:"A row of glowing rings in the Nobel Prize Museum courtyard",alt:"Photo of the artwork at night: a row of glowing rings in the Nobel Prize Museum courtyard",by:'Clément Morin',license:'© Nobel Prize Outreach'},
   sayBy:'By H3, in the courtyard of the Nobel Prize Museum.',maps:'Källargränd 4, Stockholm',
   desc:'The artist collective explores solar energy and our existence through light, technology and robotics.',
   nobel:'Physics 1967: Hans Bethe was recognised for research into nuclear reactions and how stars produce energy. The artists explore how the energy of the sun ultimately becomes part of human life, feelings and consciousness.',
@@ -335,6 +342,7 @@ const STOPS = [
   how:{from:'Cast Away (13), through the palace',map:'img/route-palace.jpg',text:['Preferred route: from Cast Away (13), cross Mynttorget and take the stairs behind Högvaktsflygeln, following the yellow line into Yttre borggården. Cross the courtyard, pass Storkyrkan and continue to SOL MACHINA (14).','If closed: take Högvaktsterrassen via Storkyrkobrinken and Trångsund to Källargränd. The stairs were open during Sunday’s scouting walk; Friday access is not guaranteed.']}},
 
  {n:1,web:'together-forward',tour:'main',title:'Together Forward',artist:'Les Ateliers BK',place:'City Hall / Klara Mälarstrand',maps:'Klara Mälarstrand, Stockholm',
+  photo:{src:'img/stops/01.jpg',thumb:'img/stops/01-th.jpg',caption:"The City Hall tower lit up by the projection, across the water",alt:"Photo of the artwork at night: the City Hall tower lit up by the projection, across the water",by:'Clément Morin',license:'© Nobel Prize Outreach'},
   sayBy:'By Les Ateliers BK, on the City Hall façade, seen from Klara Mälarstrand.',
   desc:'The City Hall façade becomes a story of progress in cancer research, celebrating 125 years of the Nobel Prize and 75 years of the Swedish Cancer Society.',
   nobel:'The projection explores how generations of researchers build on each other’s discoveries, from understanding cancer cells and genes to treatments that harness the immune system.',
@@ -343,6 +351,7 @@ const STOPS = [
   how:{from:'SOL MACHINA (14), across the water',map:'img/route-cityhall.jpg',text:['From 14, walk through Stortorget and the small streets of Gamla Stan towards Riddarholmsbron. Turn right on Riddarholmen towards Norra Riddarholmshamnen and take Gångbron on the western side of the railway bridge.','Enjoy the open water views, then continue west to 1 and 2.']}},
 
  {n:2,web:'nobel-today-and-tomorrow',tour:'main',title:'Nobel Today and Tomorrow',artist:'Johan Lindell / Laserimage',place:'Stockholm city',
+  photo:{src:'img/stops/02.jpg',thumb:'img/stops/02-th.jpg',caption:"Laser beams fanning out from the City Hall tower",alt:"Photo of the artwork at night: laser beams fanning out from the City Hall tower",by:'Clément Morin',license:'© Nobel Prize Outreach'},
   sayBy:'By Johan Lindell and Laserimage, in the sky above Stockholm.',
   desc:'Laser beams create a temporary constellation above Stockholm to celebrate the Nobel Prize’s 125th anniversary.',
   nobel:'City Hall, the Concert Hall, Grand Hôtel and the Nobel Prize Museum represent the banquet, ceremony, laureates’ accommodation and Nobel history. The earlier guide also describes a beam towards Slussen, the planned site of the Nobel Center.',
@@ -350,30 +359,35 @@ const STOPS = [
   how:{from:'Together Forward (1)',text:['Stop 2 is right next to stop 1 on the map. Look up from City Hall.']}},
 
  {n:3,web:'making-experiences-architecture-and-light',tour:'ext',title:'Making Experiences – Architecture and Light',artist:'KTH School of Architecture',place:'Klara Mälarstrand',maps:'Klara Mälarstrand, Stockholm',
+  photo:{src:'img/stops/03.jpg',thumb:'img/stops/03-th.jpg',caption:"Wooden pavilions and light structures along the quay",alt:"Photo of the artwork at night: wooden pavilions and light structures along the quay",by:'Clément Morin',license:'© Nobel Prize Outreach'},
   desc:'Six architectural experiments interpret Nobel-related ideas through space, materials and sensory experiences.',
   nobel:'The structures are Box of Senses, Fly Catcher, Wood on Wood, Blue Canopy, Shelter in the City and Aleph. Their inspirations span science and literature, including Gustaf Dalén and Tomas Tranströmer.',
   look:'Explore how the six structures differ.',
   how:{from:'City Hall',text:['From City Hall, continue east along the green extended route to Klara Mälarstrand.']}},
 
  {n:4,web:'the-sea-is-history',tour:'ext',title:'The Sea Is History',artist:'Teddy Goitom',place:'Rödbodtorget',maps:'Rödbodtorget, Stockholm',
+  photo:{src:'img/stops/04.jpg',thumb:'img/stops/04-th.jpg',caption:"A glowing round video installation on Rödbodtorget",alt:"Photo of the artwork at night: a glowing round video installation on Rödbodtorget",by:'Clément Morin',license:'© Nobel Prize Outreach'},
   desc:'A 360-degree video and sound installation uses the sea to carry memories of migration, loss and survival. Images and voices meet without a fixed beginning or end.',
   nobel:'Literature 1992: Derek Walcott’s poem of the same name inspires the work, which asks whose stories are told and whose experiences are left out of history books.',
   look:'View the installation from different sides.',
   how:{from:'Making Experiences (3)',text:['Follow the green route east to Rödbodtorget.']}},
 
  {n:5,web:'built-in-layers',tour:'ext',title:'Built in Layers',artist:'Beckmans College of Design',place:'Konstakademien',maps:'Konstakademien, Stockholm',
+  photo:{src:'img/stops/05.jpg',thumb:'img/stops/05-th.jpg',caption:"Hexagon light panels overhead, by Konstakademien",alt:"Photo of the artwork at night: hexagon light panels overhead, by Konstakademien",by:'Clément Morin',license:'© Nobel Prize Outreach'},
   desc:'Changing layers of light evoke the structure and properties of graphene. The work was created by product designers Siri Gerda Lövén and Kanja Victoria Johansson.',
   nobel:'Physics 2010: Andre Geim and Konstantin Novoselov were recognised for experiments with graphene, a two-dimensional carbon material with properties that open up new technological possibilities.',
   look:'Watch how the layers change and interact.',
   how:{from:'The Sea Is History (4)',text:['Follow the green route to Konstakademien.']}},
 
  {n:6,web:'matter-and-memory',tour:'ext',title:'Matter and Memory',artist:'The Royal College of Music',place:'Strömgatan',maps:'Strömgatan, Stockholm',
+  photo:{src:'img/stops/06.jpg',thumb:'img/stops/06-th.jpg',caption:"Glowing benches along Strömgatan",alt:"Photo of the artwork at night: glowing benches along Strömgatan",by:'Clément Morin',license:'© Nobel Prize Outreach'},
   desc:'Illuminated benches invite visitors to listen to sound works by music students, connecting music with scientific and literary ideas.',
   nobel:'Five inspirations: Annie Ernaux (2022), Svetlana Alexievich (2015), Peter Higgs and François Englert (2013), Arno Penzias and Robert Wilson (1978), and Henri Bergson (1927). Themes include memory, human experience, particle mass and cosmic background radiation.',
   look:'Sit down and listen for a moment.',
   how:{from:'Built in Layers (5)',text:['Follow the green route to Strömgatan.']}},
 
  {n:7,web:'fantastic-planet-interactive',tour:'ext',title:'Fantastic Planet (interactive)',artist:'Amanda Parer',place:'Gustav Adolfs torg',maps:'Gustav Adolfs torg, Stockholm',
+  photo:{src:'img/stops/07.jpg',thumb:'img/stops/07-th.jpg',caption:"Two giant white figures beside the maze on Gustav Adolfs torg",alt:"Photo of the artwork at night: two giant white figures beside the maze on Gustav Adolfs torg",by:'Clément Morin',license:'© Nobel Prize Outreach'},
   desc:'A large maze challenges our sense of direction. The title refers to René Laloux’s film, in which the roles of humans and other species are reversed.',
   nobel:'Medicine 2014: John O’Keefe, May-Britt Moser and Edvard Moser discovered cells that help the brain navigate and recognise places.',
   look:'Try the maze and test your internal positioning system.',
@@ -381,6 +395,7 @@ const STOPS = [
   how:{from:'Matter and Memory (6)',text:['Follow the green route to Gustav Adolfs torg.']}},
 
  {n:8,web:'barriere',tour:'ext',title:'Barriere',artist:'Philip Ross',place:'Karl XII:s torg',maps:'Karl XII:s torg, Stockholm',
+  photo:{src:'img/stops/08.jpg',thumb:'img/stops/08-th.jpg',caption:"A curtain of white light beams that people open together",alt:"Photo of the artwork at night: a curtain of white light beams that people open together",by:'Bertram Kober',license:'Nobel Week Lights'},
   desc:'A curtain of vertical light beams separates visitors. One person can influence a beam, but opening the whole curtain requires people to work together.',
   nobel:'Peace 1983: Lech Wałęsa was recognised for his nonviolent struggle for trade union and human rights. The work commemorates the peaceful Leipzig demonstration of 9 October 1989, when 70,000 people demanded democracy and freedom.',
   look:'Try opening the light curtain together.',
@@ -568,8 +583,8 @@ function drawStop(n){
     $('#sPhotoImg').src = ph.src;
     $('#sPhotoImg').alt = ph.alt;
     $('#sPhotoCap').textContent = ph.caption;
-    $('#sPhotoCredit').textContent = `Photo: ${ph.by} · ${ph.license}`;
-    $('#sPhotoCredit').href = ph.page;
+    $('#sPhotoCredit').textContent = ph.license.startsWith('©') ? `Photo: ${ph.by} ${ph.license}` : `Photo: ${ph.by}`;
+    $('#sPhotoCredit').href = WEB + s.web + '/';
   }
   const lines = script(s);
   let html = '';
