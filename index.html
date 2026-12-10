@@ -112,6 +112,9 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .script span{border-radius:6px;cursor:pointer;transition:background .2s}
 .script span.now{background:rgb(246 201 107/.22)}
 .how{margin-top:10px}
+.tx{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--surf);box-shadow:0 0 0 1px var(--line)}
+.tx summary{cursor:pointer;font-weight:600;color:var(--teal);min-height:28px}
+.tx p{margin:10px 0 0}
 .tip{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:var(--surf);box-shadow:0 0 0 1px var(--line);font-size:15px}
 .tip b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:2px}
 .ext-link,.info a{color:var(--teal)}
@@ -295,6 +298,26 @@ const STOPS = [
    "Let's begin."]},
 
  {n:9,web:'asklipion',tour:'main',title:'Asklipion',artist:'Emilien Guesnard',place:'Grand Hôtel',maps:'Grand Hôtel, Stockholm',
+  audio:'audio/09.mp3',
+  times:[0, 1.35, 5.34, 9.39, 14.35, 21.44, 23.9, 27.5, 35.0, 38.36, 45.54, 51.39, 54.19, 56.28, 59.29, 62.99, 69.72, 70.95],
+  say:["Stop nine.",
+   "Asklipion… by the artist Emilien Guesnard.",
+   "In front of you, around a hundred glass domes glow in the dark.",
+   "And inside each one… is a living medicinal plant.",
+   "The title comes from the healing temples of ancient Greece, dedicated to Asclepius, the god of medicine.",
+   "People travelled to these temples to be cured.",
+   "And plants were at the heart of the remedies.",
+   "Here, the artist joins that temple with an old apothecary, to celebrate the wisdom hidden in nature.",
+   "One of these plants has a remarkable story.",
+   "In the late nineteen-sixties, the Chinese scientist Tu Youyou went looking for a cure for malaria.",
+   "Instead of starting from scratch, she turned to medical texts that were centuries old.",
+   "There, she found sweet wormwood.",
+   "A traditional remedy.",
+   "From it, she extracted artemisinin.",
+   "A medicine that has since saved millions of lives.",
+   "In twenty fifteen, Tu Youyou was awarded the Nobel Prize in Physiology or Medicine.",
+   "Before you move on…",
+   "Look for the sweet wormwood, among the domes."],
   photo:{src:'img/stops/09.jpg',thumb:'img/stops/09-th.jpg',caption:"Glowing glass domes on the quay outside the Grand Hôtel",alt:"Photo of the artwork at night: glowing glass domes on the quay outside the Grand Hôtel",by:'Clément Morin',license:'© Nobel Prize Outreach'},
   desc:'Around a hundred illuminated glass domes containing medicinal plants evoke ancient healing temples and apothecaries. The title refers to sanctuaries dedicated to the Greek god of healing, Asclepius.',
   nobel:'Medicine 2015: Tu Youyou drew on historical Chinese medical texts to discover artemisinin from sweet wormwood. This malaria treatment has saved millions of lives.',
@@ -302,6 +325,26 @@ const STOPS = [
   how:{from:'Strandvägen',map:'img/route-start.jpg',text:['Follow the yellow route along the waterfront towards Nybroplan, then around Nybroviken along Nybrokajen. Turn towards Nationalmuseum, passing around the Grand Hôtel block. At Södra Blasieholmshamnen, turn right and continue to Asklipion (9).','Avoid the shorter route via Stallgatan: it is narrow and trafficked. The waterfront route is more scenic and better suited to our groups.']}},
 
  {n:10,web:'submergence',tour:'main',title:'Submergence',artist:'Squidsoup',place:'Skeppsbron',maps:'Skeppsbron, Stockholm',
+  audio:'audio/10.mp3',
+  times:[0, 1.31, 4.7, 7.17, 11.9, 14.8, 18.14, 24.13, 27.13, 30.55, 35.62, 42.57, 44.64, 47.58, 50.29, 59.22, 65.54, 68.08],
+  say:["Stop ten.",
+   "Submergence… by the art collective Squidsoup.",
+   "You are welcome to step inside.",
+   "Hundreds of points of light surround you, shifting in blues and greens.",
+   "Like a sea… full of glowing creatures.",
+   "In the deep ocean, many animals make their own light.",
+   "One of them, a small jellyfish, glows green, thanks to a protein inside its body.",
+   "Scientists learned to borrow that protein.",
+   "Osamu Shimomura first discovered it.",
+   "Martin Chalfie and Roger Tsien then turned it into a tool.",
+   "Today, researchers attach this green glow to cells, so they can watch what normally stays invisible.",
+   "How a tumour grows.",
+   "How Alzheimer's disease develops in the brain.",
+   "Or how bacteria spread.",
+   "For the discovery and development of this green fluorescent protein, the three scientists shared the Nobel Prize in Chemistry, in two thousand and eight.",
+   "A tiny light from a jellyfish… became a way to see inside life itself.",
+   "Walk slowly through the changing colours.",
+   "And imagine… you are under the sea."],
   photo:{src:'img/stops/10.jpg',thumb:'img/stops/10-th.jpg',caption:"A field of hanging blue lights on Skeppsbron",alt:"Photo of the artwork at night: a field of hanging blue lights on Skeppsbron",by:'Clément Morin',license:'© Nobel Prize Outreach'},
   desc:'Step inside a field of glowing points of light, reminiscent of luminous marine organisms. Squidsoup combines digital technology with physical space.',
   nobel:'Chemistry 2008: Osamu Shimomura, Martin Chalfie and Roger Y. Tsien were awarded the prize for the discovery and development of green fluorescent protein (GFP). It enables researchers to observe biological processes, including tumour growth.',
@@ -596,7 +639,10 @@ function drawStop(n){
     const d = idx(sentences(s.desc)); const skipHeader = sentences(s.desc).length + 2 + 1;
     let k2 = skipHeader;
     const nb = sentences(s.nobel.replace(/^(Medicine|Chemistry|Physics|Literature|Peace) (\d{4}): /, (m,k,y) => `${PRIZE[k]}, ${y}. `)).map(t => `<span data-k="${k2++}">${esc(t)}</span>`).join(' ');
-    html = `<div id="script" class="script"><h3>About the artwork</h3><p>${d}</p><h3>Nobel connection</h3><p>${nb}</p></div>
+    const plain = t => sentences(t).map(esc).join(' ');
+    const rec = !!s.audio;   // recorded voice-over: the captions follow its own script, shown as a transcript
+    html = `<div ${rec ? '' : 'id="script" '}class="script"><h3>About the artwork</h3><p>${rec ? plain(s.desc) : d}</p><h3>Nobel connection</h3><p>${rec ? plain(s.nobel.replace(/^(Medicine|Chemistry|Physics|Literature|Peace) (\d{4}): /, (m,k,y) => `${PRIZE[k]}, ${y}. `)) : nb}</p></div>` +
+      (rec ? `<details class="tx"><summary>Transcript of the recording</summary><p class="script" id="script">${lines.map((l,k) => `<span data-k="${k}">${esc(l)}</span>`).join(' ')}</p></details>` : '') + `
       <div class="look"><h3>Look out for</h3><p>${esc(s.look)}</p></div>` +
       (s.tip ? `<p class="tip"><b>Good to know</b> ${esc(s.tip)}</p>` : '') +
       (s.web ? `<p class="note" style="margin-top:12px"><a class="ext-link" href="${WEB}${s.web}/" target="_blank" rel="noopener">Read more on the Nobel Week Lights site ↗</a></p>` : '');
