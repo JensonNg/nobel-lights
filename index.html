@@ -102,6 +102,9 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .script span{border-radius:6px;cursor:pointer;transition:background .2s}
 .script span.now{background:rgb(246 201 107/.22)}
 .how{margin-top:10px}
+.tip{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:var(--surf);box-shadow:0 0 0 1px var(--line);font-size:15px}
+.tip b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:2px}
+.ext-link,.info a{color:var(--teal)}
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
 .pn .btn{width:100%;justify-content:flex-start;text-align:left;line-height:1.2;padding:10px 14px;height:auto;min-height:56px}
 .pn .btn:last-child{justify-content:flex-end;text-align:right}
@@ -154,7 +157,7 @@ nav button[aria-current=page]{color:var(--gold);font-weight:600}
     <p>Stockholm by night, from Strandvägen to the City Hall projection. Tap a stop to hear about its artwork, or type the number you see on the map.</p>
   </div>
   <div class="row" style="margin:12px 0 4px"><button class="btn gold" type="button" id="introBtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Play the welcome</button></div>
-  <div class="facts"><div><b>8</b><span>main tour stops</span></div><div><b>+6</b><span>if you keep walking</span></div><div><b>16:00</b><span>lights open</span></div></div>
+  <div class="facts"><div><b>8</b><span>main tour stops</span></div><div><b>+6</b><span>if you keep walking</span></div><div><b>16–22</b><span>lights on</span></div></div>
   <button class="map" type="button" data-zoom="img/map-overview.jpg" aria-label="Open the route map full screen"><img src="img/map-overview.jpg" alt="Route map: the main tour in blue from Strandvägen past stops 9 to 14 to City Hall, the extended tour in green through stops 3 to 8, and the way to the office" width="1100" height="860"></button>
   <div class="legend"><span><i style="background:var(--main)"></i>Main tour</span><span><i style="background:var(--ext)"></i>Extended tour</span><span>Tap the map to zoom</span></div>
   <h2>The route</h2>
@@ -199,9 +202,15 @@ nav button[aria-current=page]{color:var(--gold);font-weight:600}
   <p class="lead">Everything the group needs, in one place.</p>
   <h3>Tonight at a glance</h3>
   <ul>
-    <li>The light installations open at 16:00. We leave Strandvägen around 19:00.</li>
+    <li>Nobel Week Lights runs 5–13 December. The artworks are lit every day from 16:00 to 22:00, and the festival is free.</li>
+    <li>We leave Strandvägen around 19:00, so there is plenty of time before the lights go off.</li>
     <li>Main tour: 9, 10, 11, 12, 13, 14, then 1 and 2, finishing with the City Hall projection.</li>
     <li>Finish: Mitigram, Birger Jarlsgatan 57A.</li>
+  </ul>
+  <h3>Warm drinks and footing</h3>
+  <ul>
+    <li>Kerstin &amp; Britt at Strömparterren (near Ocean Us, 11) and Tegelbackens kiosk at Tegelbacken (near City Hall) are open for warm drinks.</li>
+    <li>Gamla Stan has cobblestones. Take care on the stairs and in the dark.</li>
   </ul>
   <h3>For guides</h3>
   <ul>
@@ -218,6 +227,12 @@ nav button[aria-current=page]{color:var(--gold);font-weight:600}
     <li>Tap any sentence in the text to jump there.</li>
     <li>Narration uses your phone’s built-in voice, so it works without mobile data once the guide has loaded.</li>
     <li>Add it to your home screen before you leave: in Safari tap Share, then Add to Home Screen.</li>
+  </ul>
+  <h3>Official festival links</h3>
+  <ul>
+    <li><a href="https://www.nobelprizemuseum.se/en/nobel-week-lights/festival-2026/" target="_blank" rel="noopener">All artworks on the Nobel Week Lights site ↗</a></li>
+    <li><a href="https://map.nobelweeklights.se/app/en/city/stockholm" target="_blank" rel="noopener">The festival’s own audio guide and digital map ↗</a></li>
+    <li><a href="https://www.nobelprize.org/uploads/sites/2/2026/11/NWL-karta-A4.pdf" target="_blank" rel="noopener">Printable festival map (PDF) ↗</a></li>
   </ul>
   <p class="note" style="margin-top:18px">Map images from the Mitigram guide edition. Satellite imagery ©2026 Airbus, CNES / Airbus, Maxar Technologies; map data ©2026 Google.</p>
 </section>
@@ -245,6 +260,7 @@ nav button[aria-current=page]{color:var(--gold);font-weight:600}
 const STOPS = [
  {n:0,kind:'intro',title:'Welcome to the Nobel Lights walk',
   say:['Welcome to the Nobel Lights walk with Mitigram.',
+   'The artworks are lit every evening from four until ten, and the festival is free.',
    'We leave Strandvägen around seven in the evening and explore the light installations and Stockholm by night, finishing the main tour with the spectacular City Hall projection.',
    'The main tour visits stops nine to fourteen, then one and two.',
    'After City Hall there are two ways to the office.',
@@ -253,93 +269,100 @@ const STOPS = [
    'We finish at Mitigram, Birger Jarlsgatan 57A.',
    'Tap a stop on the route, or type its number, to hear about each artwork. Enjoy the lights.']},
 
- {n:9,tour:'main',title:'Asklipion',artist:'Emilien Guesnard',place:'Grand Hôtel',maps:'Grand Hôtel, Stockholm',
+ {n:9,web:'asklipion',tour:'main',title:'Asklipion',artist:'Emilien Guesnard',place:'Grand Hôtel',maps:'Grand Hôtel, Stockholm',
   desc:'Around a hundred illuminated glass domes containing medicinal plants evoke ancient healing temples and apothecaries. The title refers to sanctuaries dedicated to the Greek god of healing, Asclepius.',
   nobel:'Medicine 2015: Tu Youyou drew on historical Chinese medical texts to discover artemisinin from sweet wormwood. This malaria treatment has saved millions of lives.',
   look:'Look for sweet wormwood among the domes.',
   how:{from:'Strandvägen',map:'img/route-start.jpg',text:['Follow the yellow route along the waterfront towards Nybroplan, then around Nybroviken along Nybrokajen. Turn towards Nationalmuseum, passing around the Grand Hôtel block. At Södra Blasieholmshamnen, turn right and continue to Asklipion (9).','Avoid the shorter route via Stallgatan: it is narrow and trafficked. The waterfront route is more scenic and better suited to our groups.']}},
 
- {n:10,tour:'main',title:'Submergence',artist:'Squidsoup',place:'Skeppsbron',maps:'Skeppsbron, Stockholm',
+ {n:10,web:'submergence',tour:'main',title:'Submergence',artist:'Squidsoup',place:'Skeppsbron',maps:'Skeppsbron, Stockholm',
   desc:'Step inside a field of glowing points of light, reminiscent of luminous marine organisms. Squidsoup combines digital technology with physical space.',
   nobel:'Chemistry 2008: Osamu Shimomura, Martin Chalfie and Roger Y. Tsien were awarded the prize for the discovery and development of green fluorescent protein (GFP). It enables researchers to observe biological processes, including tumour growth.',
   look:'Walk slowly through the changing colours.',
   how:{from:'Asklipion (9)',map:'img/route-9-13.jpg',text:['From Grand Hôtel (9), cross Strömbron to Submergence (10).']}},
 
- {n:11,tour:'main',title:'Ocean Us',artist:'Husbygårdsskolan',place:'Strömparterren',maps:'Strömparterren, Stockholm',
+ {n:11,web:'ocean-us',tour:'main',title:'Ocean Us',artist:'Husbygårdsskolan, classes 5A and 5C',place:'Strömparterren',maps:'Strömparterren, Stockholm',
   desc:'Pupils from classes 5A and 5C, supported by Dorian Collective, created a digital underwater world after exploring marine biodiversity and human impacts on the ocean.',
   nobel:'Peace 2007: Al Gore and the IPCC were recognised for their work on knowledge about climate change. The artwork highlights both the beauty and vulnerability of the ocean.',
   look:'Discover the sea creatures created by the children.',
+  tip:'Warm drinks: the Kerstin & Britt kiosk at Strömparterren is open during the festival.',
   how:{from:'Submergence (10)',map:'img/route-9-13.jpg',text:['Follow Slottskajen to Norrbro and visit Ocean Us (11) on Strömparterren.']}},
 
- {n:12,tour:'main',title:'Displaced',artist:'Alexander Reichstein',place:'Norrbro',maps:'Norrbro, Stockholm',
+ {n:12,web:'displaced',tour:'main',title:'Displaced',artist:'Alexander Reichstein',place:'Norrbro',maps:'Norrbro, Stockholm',
   desc:'Walking silhouettes represent people forced to leave their homes. The installation draws attention to individual lives behind reports of war and displacement.',
   nobel:'Peace 1922: Fridtjof Nansen was recognised for humanitarian work after the First World War. The Nansen passport gave stateless refugees identity documents that helped them travel, work and seek protection.',
   look:'Pause by the figures and listen to their stories.',
+  tip:'The figures come with a sound piece of first-hand accounts in six languages, including English and Swedish.',
   how:{from:'Ocean Us (11)',map:'img/route-9-13.jpg',text:['Cross to Displaced (12).']}},
 
- {n:13,tour:'main',title:'Cast Away',artist:'Anni Laukka',place:'Mynttorget',maps:'Mynttorget, Stockholm',
+ {n:13,web:'cast-away',tour:'main',title:'Cast Away',artist:'Anni Laukka',place:'Mynttorget',maps:'Mynttorget, Stockholm',
   desc:'Discarded plastic and fishing gear become sculptures whose shadows reveal new images. The objects carry traces of human activity.',
   nobel:'Peace 2007: Al Gore and the IPCC were recognised for building knowledge about human-caused climate change and laying foundations for action.',
   look:'Compare the objects with the images formed by their shadows.',
   how:{from:'Displaced (12)',map:'img/route-9-13.jpg',text:['Follow the waterfront beside Parliament and cross Stallbron to Cast Away (13).']}},
 
- {n:14,tour:'main',title:'SOL MACHINA',artist:'H3',place:'Källargränd 4',maps:'Källargränd 4, Stockholm',
+ {n:14,web:'sol-machina',tour:'main',title:'SOL MACHINA',artist:'H3',place:'Nobel Prize Museum courtyard, Källargränd 4',
+  sayBy:'By H3, in the courtyard of the Nobel Prize Museum.',maps:'Källargränd 4, Stockholm',
   desc:'The artist collective explores solar energy and our existence through light, technology and robotics.',
   nobel:'Physics 1967: Hans Bethe was recognised for research into nuclear reactions and how stars produce energy. The artists explore how the energy of the sun ultimately becomes part of human life, feelings and consciousness.',
   look:'Consider how the sun’s energy becomes part of our lives.',
   routeNote:'If the stairs are closed: take Högvaktsterrassen via Storkyrkobrinken and Trångsund to Källargränd.',
+  tip:'Gamla Stan has cobblestones: watch your step in the dark.',
   how:{from:'Cast Away (13), through the palace',map:'img/route-palace.jpg',text:['Preferred route: from Cast Away (13), cross Mynttorget and take the stairs behind Högvaktsflygeln, following the yellow line into Yttre borggården. Cross the courtyard, pass Storkyrkan and continue to SOL MACHINA (14).','If closed: take Högvaktsterrassen via Storkyrkobrinken and Trångsund to Källargränd. The stairs were open during Sunday’s scouting walk; Friday access is not guaranteed.']}},
 
- {n:1,tour:'main',title:'Together Forward',artist:'Les Ateliers BK',place:'City Hall / Klara Mälarstrand',maps:'Klara Mälarstrand, Stockholm',
+ {n:1,web:'together-forward',tour:'main',title:'Together Forward',artist:'Les Ateliers BK',place:'City Hall / Klara Mälarstrand',maps:'Klara Mälarstrand, Stockholm',
   sayBy:'By Les Ateliers BK, on the City Hall façade, seen from Klara Mälarstrand.',
   desc:'The City Hall façade becomes a story of progress in cancer research, celebrating 125 years of the Nobel Prize and 75 years of the Swedish Cancer Society.',
   nobel:'The projection explores how generations of researchers build on each other’s discoveries, from understanding cancer cells and genes to treatments that harness the immune system.',
   look:'Enjoy the projection across the water.',
+  tip:'Warm drinks: Tegelbackens kiosk at Tegelbacken is open during the festival.',
   how:{from:'SOL MACHINA (14), across the water',map:'img/route-cityhall.jpg',text:['From 14, walk through Stortorget and the small streets of Gamla Stan towards Riddarholmsbron. Turn right on Riddarholmen towards Norra Riddarholmshamnen and take Gångbron on the western side of the railway bridge.','Enjoy the open water views, then continue west to 1 and 2.']}},
 
- {n:2,tour:'main',title:'Nobel Today and Tomorrow',artist:'Johan Lindell / Laserimage',place:'Stockholm city',
+ {n:2,web:'nobel-today-and-tomorrow',tour:'main',title:'Nobel Today and Tomorrow',artist:'Johan Lindell / Laserimage',place:'Stockholm city',
   sayBy:'By Johan Lindell and Laserimage, in the sky above Stockholm.',
   desc:'Laser beams create a temporary constellation above Stockholm to celebrate the Nobel Prize’s 125th anniversary.',
   nobel:'City Hall, the Concert Hall, Grand Hôtel and the Nobel Prize Museum represent the banquet, ceremony, laureates’ accommodation and Nobel history. The earlier guide also describes a beam towards Slussen, the planned site of the Nobel Center.',
   look:'Look up and follow the beams across the city.',
   how:{from:'Together Forward (1)',text:['Stop 2 is right next to stop 1 on the map. Look up from City Hall.']}},
 
- {n:3,tour:'ext',title:'Making Experiences',artist:'KTH School of Architecture',place:'Klara Mälarstrand',maps:'Klara Mälarstrand, Stockholm',
+ {n:3,web:'making-experiences-architecture-and-light',tour:'ext',title:'Making Experiences – Architecture and Light',artist:'KTH School of Architecture',place:'Klara Mälarstrand',maps:'Klara Mälarstrand, Stockholm',
   desc:'Six architectural experiments interpret Nobel-related ideas through space, materials and sensory experiences.',
   nobel:'The structures are Box of Senses, Fly Catcher, Wood on Wood, Blue Canopy, Shelter in the City and Aleph. Their inspirations span science and literature, including Gustaf Dalén and Tomas Tranströmer.',
   look:'Explore how the six structures differ.',
   how:{from:'City Hall',text:['From City Hall, continue east along the green extended route to Klara Mälarstrand.']}},
 
- {n:4,tour:'ext',title:'The Sea Is History',artist:'Teddy Goitom',place:'Rödbodtorget',maps:'Rödbodtorget, Stockholm',
+ {n:4,web:'the-sea-is-history',tour:'ext',title:'The Sea Is History',artist:'Teddy Goitom',place:'Rödbodtorget',maps:'Rödbodtorget, Stockholm',
   desc:'A 360-degree video and sound installation uses the sea to carry memories of migration, loss and survival. Images and voices meet without a fixed beginning or end.',
   nobel:'Literature 1992: Derek Walcott’s poem of the same name inspires the work, which asks whose stories are told and whose experiences are left out of history books.',
   look:'View the installation from different sides.',
   how:{from:'Making Experiences (3)',text:['Follow the green route east to Rödbodtorget.']}},
 
- {n:5,tour:'ext',title:'Built in Layers',artist:'Beckmans College of Design',place:'Konstakademien',maps:'Konstakademien, Stockholm',
+ {n:5,web:'built-in-layers',tour:'ext',title:'Built in Layers',artist:'Beckmans College of Design',place:'Konstakademien',maps:'Konstakademien, Stockholm',
   desc:'Changing layers of light evoke the structure and properties of graphene. The work was created by product designers Siri Gerda Lövén and Kanja Victoria Johansson.',
   nobel:'Physics 2010: Andre Geim and Konstantin Novoselov were recognised for experiments with graphene, a two-dimensional carbon material with properties that open up new technological possibilities.',
   look:'Watch how the layers change and interact.',
   how:{from:'The Sea Is History (4)',text:['Follow the green route to Konstakademien.']}},
 
- {n:6,tour:'ext',title:'Matter and Memory',artist:'Royal College of Music',place:'Strömgatan',maps:'Strömgatan, Stockholm',
+ {n:6,web:'matter-and-memory',tour:'ext',title:'Matter and Memory',artist:'The Royal College of Music',place:'Strömgatan',maps:'Strömgatan, Stockholm',
   desc:'Illuminated benches invite visitors to listen to sound works by music students, connecting music with scientific and literary ideas.',
   nobel:'Five inspirations: Annie Ernaux (2022), Svetlana Alexievich (2015), Peter Higgs and François Englert (2013), Arno Penzias and Robert Wilson (1978), and Henri Bergson (1927). Themes include memory, human experience, particle mass and cosmic background radiation.',
   look:'Sit down and listen for a moment.',
   how:{from:'Built in Layers (5)',text:['Follow the green route to Strömgatan.']}},
 
- {n:7,tour:'ext',title:'Fantastic Planet',artist:'Amanda Parer',place:'Gustav Adolfs torg',maps:'Gustav Adolfs torg, Stockholm',
+ {n:7,web:'fantastic-planet-interactive',tour:'ext',title:'Fantastic Planet (interactive)',artist:'Amanda Parer',place:'Gustav Adolfs torg',maps:'Gustav Adolfs torg, Stockholm',
   desc:'A large maze challenges our sense of direction. The title refers to René Laloux’s film, in which the roles of humans and other species are reversed.',
   nobel:'Medicine 2014: John O’Keefe, May-Britt Moser and Edvard Moser discovered cells that help the brain navigate and recognise places.',
   look:'Try the maze and test your internal positioning system.',
+  tip:'The festival suggests looking at the map of the maze first, then finding your way through it.',
   how:{from:'Matter and Memory (6)',text:['Follow the green route to Gustav Adolfs torg.']}},
 
- {n:8,tour:'ext',title:'Barriere',artist:'Philip Ross',place:'Karl XII:s torg',maps:'Karl XII:s torg, Stockholm',
+ {n:8,web:'barriere',tour:'ext',title:'Barriere',artist:'Philip Ross',place:'Karl XII:s torg',maps:'Karl XII:s torg, Stockholm',
   desc:'A curtain of vertical light beams separates visitors. One person can influence a beam, but opening the whole curtain requires people to work together.',
   nobel:'Peace 1983: Lech Wałęsa was recognised for his nonviolent struggle for trade union and human rights. The work commemorates the peaceful Leipzig demonstration of 9 October 1989, when 70,000 people demanded democracy and freedom.',
   look:'Try opening the light curtain together.',
   how:{from:'Fantastic Planet (7)',text:['Follow the green route to Karl XII:s torg. From here, head north via Kungsträdgårdsgatan to the office.']}}
 ];
+const WEB = 'https://www.nobelprizemuseum.se/en/nobel-week-lights/festival-2026/';
 const OFFICE = {name:'Mitigram',addr:'Birger Jarlsgatan 57A',maps:'Birger Jarlsgatan 57A, Stockholm'};
 
 /* ============================================================ */
@@ -360,14 +383,14 @@ const ICON = {
 };
 
 /* ---------- narration script ---------- */
-const PRIZE = {Medicine:'The Nobel Prize in Medicine',Chemistry:'The Nobel Prize in Chemistry',Physics:'The Nobel Prize in Physics',Literature:'The Nobel Prize in Literature',Peace:'The Nobel Peace Prize'};
+const PRIZE = {Medicine:'The Nobel Prize in Physiology or Medicine',Chemistry:'The Nobel Prize in Chemistry',Physics:'The Nobel Prize in Physics',Literature:'The Nobel Prize in Literature',Peace:'The Nobel Peace Prize'};
 // split on sentence ends, but not after an initial such as "Roger Y. Tsien"
 const sentences = t => t.split(/(?<=[.!?])(?<!\b[A-Z]\.)\s+(?=[A-Z0-9“"])/).filter(Boolean);
 function script(s){
   if (s.say) return s.say;
   const nobel = s.nobel.replace(/^(Medicine|Chemistry|Physics|Literature|Peace) (\d{4}): /, (m,k,y) => `${PRIZE[k]}, ${y}. `);
   return [
-    `Stop ${s.n}. ${s.title}.`,
+    `Stop ${s.n}. ${s.title.replace(/ \(.*\)$/, "")}.`,
     s.sayBy || `By ${s.artist}, at ${s.place}.`,
     ...sentences(s.desc),
     'The Nobel connection.',
@@ -504,7 +527,9 @@ function drawStop(n){
     let k2 = skipHeader;
     const nb = sentences(s.nobel.replace(/^(Medicine|Chemistry|Physics|Literature|Peace) (\d{4}): /, (m,k,y) => `${PRIZE[k]}, ${y}. `)).map(t => `<span data-k="${k2++}">${esc(t)}</span>`).join(' ');
     html = `<div id="script" class="script"><h3>About the artwork</h3><p>${d}</p><h3>Nobel connection</h3><p>${nb}</p></div>
-      <div class="look"><h3>Look out for</h3><p>${esc(s.look)}</p></div>`;
+      <div class="look"><h3>Look out for</h3><p>${esc(s.look)}</p></div>` +
+      (s.tip ? `<p class="tip"><b>Good to know</b> ${esc(s.tip)}</p>` : '') +
+      (s.web ? `<p class="note" style="margin-top:12px"><a class="ext-link" href="${WEB}${s.web}/" target="_blank" rel="noopener">Read more on the Nobel Week Lights site ↗</a></p>` : '');
     if (s.how) {
       html += `<h2>How to get here</h2><p class="note" style="margin-top:-6px">From ${esc(s.how.from)}</p><div class="how">${s.how.text.map(t => `<p>${esc(t)}</p>`).join('')}</div>` +
         (s.how.map ? `<button class="map" type="button" data-zoom="${s.how.map}" aria-label="Open the route map full screen"><img src="${s.how.map}" alt="Walking route to ${esc(s.title)}, marked in yellow" loading="lazy"></button>` : '') +

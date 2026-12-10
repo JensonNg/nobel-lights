@@ -1,5 +1,5 @@
 // Nobel Lights offline support. Bump V when the file list changes.
-const V = 'nl-v1';
+const V = 'nl-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png',
   './img/map-overview.jpg', './img/route-start.jpg', './img/route-9-13.jpg', './img/route-palace.jpg', './img/route-cityhall.jpg'];
 
