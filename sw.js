@@ -1,8 +1,36 @@
 // Nobel Lights offline support. Bump V when the file list changes.
-const V = 'nl-v3';
+const V = 'nl-v4';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png',
   './img/map-overview.jpg', './img/route-start.jpg', './img/route-9-13.jpg', './img/route-palace.jpg', './img/route-cityhall.jpg',
-  './audio/00.mp3'];
+  './audio/00.mp3',
+  './img/stops/09.jpg',
+  './img/stops/09-th.jpg',
+  './img/stops/10.jpg',
+  './img/stops/10-th.jpg',
+  './img/stops/11.jpg',
+  './img/stops/11-th.jpg',
+  './img/stops/12.jpg',
+  './img/stops/12-th.jpg',
+  './img/stops/13.jpg',
+  './img/stops/13-th.jpg',
+  './img/stops/14.jpg',
+  './img/stops/14-th.jpg',
+  './img/stops/01.jpg',
+  './img/stops/01-th.jpg',
+  './img/stops/02.jpg',
+  './img/stops/02-th.jpg',
+  './img/stops/03.jpg',
+  './img/stops/03-th.jpg',
+  './img/stops/04.jpg',
+  './img/stops/04-th.jpg',
+  './img/stops/05.jpg',
+  './img/stops/05-th.jpg',
+  './img/stops/06.jpg',
+  './img/stops/06-th.jpg',
+  './img/stops/07.jpg',
+  './img/stops/07-th.jpg',
+  './img/stops/08.jpg',
+  './img/stops/08-th.jpg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
