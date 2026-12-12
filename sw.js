@@ -1,14 +1,14 @@
 // Nobel Lights offline support. Bump V when the file list changes.
-const V = 'nl-v11';
+const V = 'nl-v12';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './favicon.svg', './favicon-32.png',
   './img/logo-son-nguyen.svg',
   './fonts/inter-latin-wght-normal.woff2', './fonts/inter-latin-ext-wght-normal.woff2',
   './fonts/cinzel-latin-400-normal.woff2', './fonts/cinzel-latin-ext-400-normal.woff2',
   './fonts/cinzel-latin-700-normal.woff2', './fonts/cinzel-latin-ext-700-normal.woff2',
-  './img/map-overview.jpg', './img/route-9-13.jpg', './img/route-palace.jpg',
-  './audio/00.mp3', './audio/01.mp3', './audio/02.mp3', './audio/03.mp3', './audio/04.mp3',
-  './audio/05.mp3', './audio/06.mp3', './audio/07.mp3', './audio/08.mp3', './audio/09.mp3', './audio/10.mp3',
-  './audio/11.mp3', './audio/12.mp3', './audio/13.mp3', './audio/14.mp3',
+  './img/map-stops.jpg', './img/route-9-13.jpg', './img/route-palace.jpg',
+  './audio/00-v2.mp3', './audio/01.mp3', './audio/02-v2.mp3', './audio/03.mp3', './audio/04.mp3',
+  './audio/05.mp3', './audio/06.mp3', './audio/07.mp3', './audio/08-v2.mp3', './audio/09.mp3', './audio/10.mp3',
+  './audio/11.mp3', './audio/12.mp3', './audio/13.mp3', './audio/14-v2.mp3',
   './img/stops/09.jpg',
   './img/stops/09-th.jpg',
   './img/stops/10.jpg',
@@ -39,7 +39,8 @@ const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-180.png',
   './img/stops/08-th.jpg'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  // cache: 'reload' skips the browser's own HTTP cache, so a new version never copies stale files.
+  e.waitUntil(caches.open(V).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
